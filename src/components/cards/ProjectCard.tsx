@@ -97,11 +97,13 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         }}
       />
 
-      {/* Media Container with Micro Scale */}
+      {/* Media Container */}
       <div className={`relative w-full ${aspectStyles[aspectRatio]} overflow-hidden bg-[#070709]`}>
         <motion.img
           src={project.heroImage}
           alt={project.title}
+          loading="lazy"
+          decoding="async"
           animate={{ scale: isHovered ? 1.03 : 1.0 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-700 filter brightness-95 contrast-105"

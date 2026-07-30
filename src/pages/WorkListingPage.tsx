@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { Search, LayoutGrid, ListFilter, ArrowUpRight } from 'lucide-react';
+import { Search, LayoutGrid, ListFilter, ArrowUpRight, RotateCcw } from 'lucide-react';
 import { PLACEHOLDER_PROJECTS, ProjectPlaceholder } from '@/data/placeholderData';
 import { SectionTitle } from '@/components/common/SectionTitle';
 import { ProjectCard } from '@/components/cards/ProjectCard';
+import { Button } from '@/components/common/Button';
 
 interface WorkListingPageProps {
   onSelectProject?: (project: ProjectPlaceholder) => void;
@@ -40,6 +41,11 @@ export const WorkListingPage: React.FC<WorkListingPageProps> = ({ onSelectProjec
     'wide',
     'square',
   ];
+
+  const handleResetFilters = () => {
+    setSelectedCategory('All');
+    setSearchQuery('');
+  };
 
   return (
     <div className="min-h-screen bg-[#070709] text-[#F7F6F4] pt-36 pb-28">
@@ -105,9 +111,31 @@ export const WorkListingPage: React.FC<WorkListingPageProps> = ({ onSelectProjec
         </div>
 
         {/* ========================================================================= */}
-        {/* EDITORIAL MASONRY GALLERY WITH FOCUS CURATION */}
+        {/* EDITORIAL GALLERY OR EMPTY STATE */}
         {/* ========================================================================= */}
-        {viewMode === 'masonry' ? (
+        {filteredProjects.length === 0 ? (
+          <div className="bg-[#0E0E12] border border-white/10 p-16 rounded-sm text-center max-w-2xl mx-auto space-y-6 my-12 shadow-[0_30px_70px_rgba(0,0,0,0.8)]">
+            <div className="font-sans text-xs text-[#E2DFD8] uppercase tracking-widest font-medium">
+              NO MATCHES FOUND
+            </div>
+            <h3 className="font-sans text-3xl font-bold text-white">
+              No Exhibitions Match Your Criteria
+            </h3>
+            <p className="font-sans text-sm text-[#C5C2BD] leading-relaxed font-light">
+              We couldn&apos;t find any projects matching &quot;{searchQuery}&quot; under the &quot;{selectedCategory}&quot; category.
+            </p>
+            <Button
+              variant="secondary"
+              size="md"
+              icon={RotateCcw}
+              iconPosition="left"
+              onClick={handleResetFilters}
+              className="mx-auto"
+            >
+              Reset Archive Filters
+            </Button>
+          </div>
+        ) : viewMode === 'masonry' ? (
           <div className="columns-1 md:columns-2 lg:columns-3 gap-8 space-y-8">
             {filteredProjects.map((project, index) => {
               const isDimmed = hoveredProjectId !== null && hoveredProjectId !== project.id;
