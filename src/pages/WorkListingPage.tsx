@@ -5,13 +5,13 @@ import { SectionTitle } from '@/components/common/SectionTitle';
 import { ProjectCard } from '@/components/cards/ProjectCard';
 
 interface WorkListingPageProps {
-  onSelectProject: (project: ProjectPlaceholder) => void;
+  onSelectProject?: (project: ProjectPlaceholder) => void;
 }
 
 export const WorkListingPage: React.FC<WorkListingPageProps> = ({ onSelectProject }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
+  const [viewMode, setViewMode] = useState<'masonry' | 'table'>('masonry');
 
   const categories = [
     'All',
@@ -31,16 +31,25 @@ export const WorkListingPage: React.FC<WorkListingPageProps> = ({ onSelectProjec
     return matchesCategory && matchesSearch;
   });
 
+  const aspectRatios: Array<'landscape' | 'portrait' | 'tall' | 'classic' | 'square' | 'wide'> = [
+    'landscape',
+    'portrait',
+    'classic',
+    'tall',
+    'wide',
+    'square',
+  ];
+
   return (
     <div className="min-h-screen bg-[#070709] text-[#F7F6F4] pt-36 pb-28">
       <div className="max-w-[1480px] mx-auto px-6 sm:px-10 lg:px-16">
-        {/* Header Title */}
+        {/* Editorial Title */}
         <SectionTitle
           title="Work Archive"
-          subtitle="A comprehensive portfolio of physical installations, kinetic architecture, and spatial environments."
+          subtitle="A curated exhibition of physical installations, kinetic light architecture, and spatial environments."
         />
 
-        {/* Filter Controls Bar */}
+        {/* Filter & Search Bar */}
         <div className="mb-14 bg-[#0E0E12] border border-white/10 p-5 rounded-sm flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-5 shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
           {/* Search Box */}
           <div className="relative flex-grow max-w-md">
@@ -54,15 +63,15 @@ export const WorkListingPage: React.FC<WorkListingPageProps> = ({ onSelectProjec
             />
           </div>
 
-          {/* Category Filter Buttons */}
+          {/* Category Filters */}
           <div className="flex items-center gap-2 overflow-x-auto pb-2 lg:pb-0 scrollbar-none">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`font-sans text-xs uppercase tracking-wider px-4 py-2.5 rounded-full border whitespace-nowrap transition-colors ${
+                className={`font-sans text-xs uppercase tracking-wider px-4 py-2.5 rounded-full border whitespace-nowrap transition-colors font-medium ${
                   selectedCategory === cat
-                    ? 'bg-[#F7F6F4] text-[#070709] border-[#F7F6F4] font-semibold'
+                    ? 'bg-[#F7F6F4] text-[#070709] border-[#F7F6F4]'
                     : 'bg-[#070709] text-[#C5C2BD] border-white/10 hover:text-white'
                 }`}
               >
@@ -71,14 +80,14 @@ export const WorkListingPage: React.FC<WorkListingPageProps> = ({ onSelectProjec
             ))}
           </div>
 
-          {/* View Switcher Toggle */}
+          {/* View Mode Toggle */}
           <div className="flex items-center gap-1 bg-[#070709] border border-white/10 p-1.5 rounded-full shrink-0">
             <button
-              onClick={() => setViewMode('grid')}
+              onClick={() => setViewMode('masonry')}
               className={`p-2 rounded-full transition-colors ${
-                viewMode === 'grid' ? 'bg-[#181820] text-white' : 'text-[#7E7C77] hover:text-white'
+                viewMode === 'masonry' ? 'bg-[#181820] text-white' : 'text-[#7E7C77] hover:text-white'
               }`}
-              title="Grid View"
+              title="Editorial Masonry Gallery"
             >
               <LayoutGrid className="w-4 h-4" />
             </button>
@@ -87,30 +96,34 @@ export const WorkListingPage: React.FC<WorkListingPageProps> = ({ onSelectProjec
               className={`p-2 rounded-full transition-colors ${
                 viewMode === 'table' ? 'bg-[#181820] text-white' : 'text-[#7E7C77] hover:text-white'
               }`}
-              title="List View"
+              title="Index Table"
             >
               <ListFilter className="w-4 h-4" />
             </button>
           </div>
         </div>
 
-        {/* View Grid vs List */}
-        {viewMode === 'grid' ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+        {/* ========================================================================= */}
+        {/* EDITORIAL MASONRY GALLERY (NATURAL HEIGHTS & VARIED ASPECT RATIOS) */}
+        {/* ========================================================================= */}
+        {viewMode === 'masonry' ? (
+          <div className="columns-1 md:columns-2 lg:columns-3 gap-8 space-y-8">
             {filteredProjects.map((project, index) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                onSelect={onSelectProject}
-                aspectRatio={index % 3 === 0 ? 'landscape' : index % 3 === 1 ? 'square' : 'portrait'}
-              />
+              <div key={project.id} className="break-inside-avoid">
+                <ProjectCard
+                  project={project}
+                  onSelect={onSelectProject}
+                  aspectRatio={aspectRatios[index % aspectRatios.length]}
+                />
+              </div>
             ))}
           </div>
         ) : (
+          /* INDEX TABLE VIEW */
           <div className="bg-[#0E0E12] border border-white/10 rounded-sm overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-white/10 bg-[#070709] font-sans text-xs text-[#E2DFD8] uppercase tracking-wider">
+                <tr className="border-b border-white/10 bg-[#070709] font-sans text-xs text-[#E2DFD8] uppercase tracking-wider font-medium">
                   <th className="p-5">Installation</th>
                   <th className="p-5">Category</th>
                   <th className="p-5">Location</th>
@@ -122,10 +135,10 @@ export const WorkListingPage: React.FC<WorkListingPageProps> = ({ onSelectProjec
                 {filteredProjects.map((project) => (
                   <tr
                     key={project.id}
-                    onClick={() => onSelectProject(project)}
+                    onClick={() => onSelectProject?.(project)}
                     className="hover:bg-[#181820] cursor-pointer transition-colors group"
                   >
-                    <td className="p-5 font-display text-base font-bold text-white group-hover:text-[#E2DFD8]">
+                    <td className="p-5 font-sans text-base font-bold text-white group-hover:text-[#E2DFD8]">
                       {project.title}
                     </td>
                     <td className="p-5 text-[#C5C2BD]">{project.category}</td>

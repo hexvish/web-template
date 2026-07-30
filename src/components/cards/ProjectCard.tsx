@@ -7,8 +7,9 @@ import { Button } from '../common/Button';
 interface ProjectCardProps {
   project: ProjectPlaceholder;
   onSelect?: (project: ProjectPlaceholder) => void;
-  aspectRatio?: 'landscape' | 'portrait' | 'square' | 'wide';
+  aspectRatio?: 'landscape' | 'portrait' | 'square' | 'wide' | 'tall' | 'classic';
   showMetrics?: boolean;
+  className?: string;
 }
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({
@@ -16,6 +17,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   onSelect,
   aspectRatio = 'landscape',
   showMetrics = true,
+  className = '',
 }) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
@@ -60,6 +62,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
     portrait: 'aspect-[4/5]',
     square: 'aspect-square',
     wide: 'aspect-[21/9]',
+    tall: 'aspect-[3/4]',
+    classic: 'aspect-[4/3]',
   };
 
   return (
@@ -70,52 +74,52 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         rotateY,
         transformStyle: 'preserve-3d',
       }}
-      initial={{ opacity: 0, y: 40 }}
+      initial={{ opacity: 0, y: 35 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-50px' }}
-      transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+      viewport={{ once: true, margin: '-40px' }}
+      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={handleMouseLeave}
       onClick={() => onSelect?.(project)}
-      className="group relative flex flex-col bg-[#0E0E12] border border-white/10 hover:border-white/30 transition-all duration-700 rounded-sm overflow-hidden cursor-pointer shadow-[0_30px_70px_rgba(0,0,0,0.7)]"
+      className={`group relative flex flex-col h-auto bg-[#0E0E12] border border-white/10 hover:border-white/30 transition-all duration-700 rounded-sm overflow-hidden cursor-pointer shadow-[0_25px_60px_rgba(0,0,0,0.65)] ${className}`}
     >
       {/* Soft Light Reflection */}
       <div
         className="absolute inset-0 z-20 pointer-events-none transition-opacity duration-500 opacity-0 group-hover:opacity-100"
         style={{
-          background: `radial-gradient(700px circle at ${spotlightPos.x}% ${spotlightPos.y}%, rgba(247, 246, 244, 0.08), transparent 45%)`,
+          background: `radial-gradient(600px circle at ${spotlightPos.x}% ${spotlightPos.y}%, rgba(247, 246, 244, 0.07), transparent 45%)`,
         }}
       />
 
-      {/* Visual Image Container */}
+      {/* Media Container with Dynamic Aspect Ratio */}
       <div className={`relative w-full ${aspectStyles[aspectRatio]} overflow-hidden bg-[#070709]`}>
         <motion.img
           src={project.heroImage}
           alt={project.title}
           animate={{ scale: isHovered ? 1.05 : 1.01 }}
-          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
           className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-700 filter brightness-95 contrast-105"
         />
 
-        {/* Ambient Dark Gradient */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0E0E12] via-[#0E0E12]/20 to-transparent" />
+        {/* Ambient Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0E0E12] via-[#0E0E12]/15 to-transparent opacity-80" />
 
         {/* Category Tag */}
-        <div className="absolute top-6 left-6 z-10">
-          <span className="font-sans text-[11px] tracking-wider text-[#E2DFD8] uppercase bg-[#070709]/80 backdrop-blur-md px-3.5 py-1.5 border border-white/10 rounded-full font-medium">
+        <div className="absolute top-5 left-5 z-10">
+          <span className="font-sans text-[11px] tracking-wider text-[#E2DFD8] uppercase bg-[#070709]/80 backdrop-blur-md px-3.5 py-1 border border-white/10 rounded-full font-medium">
             {project.category}
           </span>
         </div>
 
-        {/* Floating Action Circle */}
-        <div className="absolute top-6 right-6 z-10 w-11 h-11 rounded-full bg-[#070709]/70 backdrop-blur-md border border-white/20 group-hover:bg-[#F7F6F4] group-hover:border-[#F7F6F4] flex items-center justify-center transition-all duration-500 shadow-xl">
+        {/* Action Circle */}
+        <div className="absolute top-5 right-5 z-10 w-10 h-10 rounded-full bg-[#070709]/70 backdrop-blur-md border border-white/20 group-hover:bg-[#F7F6F4] group-hover:border-[#F7F6F4] flex items-center justify-center transition-all duration-500 shadow-xl">
           <ArrowUpRight className="w-4 h-4 text-white group-hover:text-[#070709] transition-colors" />
         </div>
 
         {/* Primary Metric Badge (Hover Reveal Only) */}
         {showMetrics && project.metrics[0] && (
-          <div className="absolute bottom-6 right-6 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 hidden sm:flex items-center gap-2 bg-[#070709]/85 backdrop-blur-md px-3.5 py-1.5 border border-white/10 rounded-full">
+          <div className="absolute bottom-5 right-5 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 hidden sm:flex items-center gap-2 bg-[#070709]/85 backdrop-blur-md px-3.5 py-1 border border-white/10 rounded-full">
             <span className="font-sans text-xs text-white">
               {project.metrics[0].label}: <strong className="text-[#E2DFD8]">{project.metrics[0].value} {project.metrics[0].unit}</strong>
             </span>
@@ -123,24 +127,22 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         )}
       </div>
 
-      {/* Content Section: Architectural Placard */}
-      <div className="p-8 md:p-10 flex flex-col justify-between bg-[#0E0E12] border-t border-white/[0.06] relative z-10">
-        <div>
-          <div className="flex items-center gap-2 font-sans text-xs text-[#C5C2BD] mb-2 font-medium">
-            <span>{project.subtitle}</span>
-          </div>
-
-          <h3 className="font-sans text-2xl md:text-3xl font-semibold text-white group-hover:text-[#E2DFD8] transition-colors duration-300 leading-tight">
-            {project.title}
-          </h3>
-
-          <p className="mt-3 text-sm text-[#C5C2BD] line-clamp-2 leading-relaxed font-light">
-            {project.description}
-          </p>
+      {/* Content Section: Tight Natural Flowing Layout (No Forced Equal Height Gaps) */}
+      <div className="p-7 sm:p-8 bg-[#0E0E12] border-t border-white/[0.06] relative z-10 flex flex-col justify-start">
+        <div className="font-sans text-xs text-[#C5C2BD] mb-1.5 font-medium">
+          {project.subtitle}
         </div>
 
-        {/* Explore CTA via Standardized Button Variant 3 (textLink) */}
-        <div className="mt-6 pt-5 border-t border-white/[0.06] flex items-center justify-between">
+        <h3 className="font-sans text-xl md:text-2xl font-bold text-white group-hover:text-[#E2DFD8] transition-colors duration-300 leading-snug">
+          {project.title}
+        </h3>
+
+        <p className="mt-2 text-xs md:text-sm text-[#C5C2BD] leading-relaxed font-light">
+          {project.description}
+        </p>
+
+        {/* CTA Link Tightly Flowing at Bottom */}
+        <div className="mt-5 pt-4 border-t border-white/[0.06] flex items-center justify-between">
           <Button variant="textLink">Explore Project</Button>
         </div>
       </div>
