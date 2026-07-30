@@ -40,17 +40,17 @@ export type TestimonialPlaceholder = Testimonial & {
   sectorGroup: string;
 };
 
-// Map CMS Relational Store to Legacy View Interfaces Seamlessly
+// Map Relational CMS Engine Store to View Layer Models
 export const PLACEHOLDER_PROJECTS: ProjectPlaceholder[] = PROJECTS_STORE.map((p, idx) => ({
   ...p,
   code: `0${idx + 1}`,
-  category: p.title.includes('Monolith')
+  category: p.title.includes('Water') || p.title.includes('Monolith')
     ? 'Spatial Architecture'
-    : p.title.includes('Matrix')
+    : p.title.includes('Light') || p.title.includes('Matrix') || p.title.includes('Shaders')
     ? 'Real-Time Light'
-    : p.title.includes('Soundfield')
+    : p.title.includes('Audio') || p.title.includes('Soundfield') || p.title.includes('Healing')
     ? 'Spatial Audio Architecture'
-    : p.title.includes('Haptic')
+    : p.title.includes('Floor') || p.title.includes('Haptic') || p.title.includes('Kids')
     ? 'Sensory Materials'
     : 'Interactive Environments',
   heroImage: p.heroMedia.url,
@@ -60,7 +60,7 @@ export const PLACEHOLDER_PROJECTS: ProjectPlaceholder[] = PROJECTS_STORE.map((p,
   fullStory: p.overview,
   challengePlaceholder: p.challenge,
   solutionPlaceholder: p.solution,
-  technicalStack: p.technologyIds.map((t) => (t.includes('kinetic') ? 'Kinetic Hardware' : t.includes('volumetric') ? 'Volumetric Light' : t.includes('wavefield') ? 'Wavefield Audio' : 'Realtime Shaders')),
+  technicalStack: (p.hardwareUsed || []).slice(0, 3).concat((p.softwareUsed || []).slice(0, 2)),
 }));
 
 export const PLACEHOLDER_CAPABILITIES: CapabilityPlaceholder[] = SERVICES_STORE.map((s, idx) => ({
@@ -81,21 +81,21 @@ export const PLACEHOLDER_INDUSTRIES: IndustryPlaceholder[] = INDUSTRIES_STORE.ma
 export const PLACEHOLDER_TESTIMONIALS: TestimonialPlaceholder[] = TESTIMONIALS_STORE.map((t) => ({
   ...t,
   quotePlaceholder: t.quote,
-  sectorGroup: t.clientId === 'client-global-arch' ? 'Global Architectural Group' : 'Luxury Retail Group',
+  sectorGroup: 'Acemetrics Client Partner',
 }));
 
 export const STUDIO_METRICS = [
-  { label: 'Global Installations', value: '18+', unit: 'Sites' },
-  { label: 'Response Precision', value: '< 0.4', unit: 'ms' },
+  { label: 'Global Permanent Sites', value: '25+', unit: 'Sites' },
+  { label: 'Response Latency', value: '< 0.4', unit: 'ms' },
   { label: 'Operational Permanence', value: '99.99', unit: '%' },
-  { label: 'Custom Systems Engineering', value: '100', unit: '%' },
+  { label: 'Custom Precision Systems', value: '100', unit: '%' },
 ];
 
 export const LOGO_PLACEHOLDERS = [
-  { id: 'logo-1', name: 'Architectural Group A' },
-  { id: 'logo-2', name: 'Design Collective B' },
-  { id: 'logo-3', name: 'Cultural Foundation C' },
-  { id: 'logo-4', name: 'Luxury Group D' },
-  { id: 'logo-5', name: 'Mobility Lab E' },
-  { id: 'logo-6', name: 'Innovation Studio F' },
+  { id: 'logo-1', name: 'Lulu Retail Group' },
+  { id: 'logo-2', name: 'National Heritage Trust' },
+  { id: 'logo-3', name: 'Apex Tech Parks' },
+  { id: 'logo-4', name: 'Lumina Luxury Group' },
+  { id: 'logo-5', name: 'AeroTransit Global' },
+  { id: 'logo-6', name: 'Horizon Health Systems' },
 ];

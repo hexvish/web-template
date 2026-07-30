@@ -1,6 +1,6 @@
 /**
  * HEADLESS CMS CONTENT MODELS & SCHEMAS
- * Relational Data Architecture for Experiential Technology Studios.
+ * Acemetrics Production Relational Data Architecture.
  */
 
 export interface MediaAsset {
@@ -13,6 +13,7 @@ export interface MediaAsset {
   copyright?: string;
   dimensions?: { width: number; height: number };
   tags?: string[];
+  assetType?: 'image' | 'video';
 }
 
 export interface Client {
@@ -23,6 +24,7 @@ export interface Client {
   logo: string;
   website?: string;
   description: string;
+  headquarters: string;
   projectIds: string[];
 }
 
@@ -30,7 +32,7 @@ export interface Technology {
   id: string;
   slug: string;
   name: string;
-  category: 'Hardware' | 'Software' | 'Optical' | 'Acoustic' | 'Sensory';
+  category: 'Hardware' | 'Software' | 'Optical' | 'Acoustic' | 'Sensory' | 'AI / Sensing';
   description: string;
   iconName?: string;
   projectIds: string[];
@@ -79,17 +81,26 @@ export interface Office {
   district: string;
   timezone: string;
   email: string;
-  coordinates?: { lat: number; lng: number };
   isPrimary?: boolean;
 }
 
 export interface Testimonial {
   id: string;
   quote: string;
+  authorName: string;
   authorTitle: string;
   clientId: string;
   projectId?: string;
   metricImpact: string;
+}
+
+export interface Award {
+  id: string;
+  title: string;
+  organization: string;
+  year: string;
+  category: string;
+  projectId: string;
 }
 
 export interface Article {
@@ -114,6 +125,7 @@ export interface Project {
   industryId: string;
   serviceIds: string[];
   location: string;
+  country: string;
   officeId: string;
   year: string;
   duration: string;
@@ -123,10 +135,14 @@ export interface Project {
   galleryMedia: MediaAsset[];
   metrics: { label: string; value: string; unit: string }[];
   technologyIds: string[];
+  hardwareUsed?: string[];
+  softwareUsed?: string[];
   overview: string;
   challenge: string;
   solution: string;
+  experienceHighlights?: string[];
   testimonialId?: string;
+  awardIds?: string[];
   relatedProjectIds: string[];
   featured: boolean;
   bentoSpan?: string;
