@@ -9,7 +9,7 @@ import {
   Testimonial,
 } from '@/content/cmsEngine';
 
-export type ProjectPlaceholder = Project & {
+export type AcemetricsProject = Project & {
   category: string;
   heroImage: string;
   videoPlaceholder?: string;
@@ -22,7 +22,7 @@ export type ProjectPlaceholder = Project & {
   technicalStack: string[];
 };
 
-export type CapabilityPlaceholder = Service & {
+export type AcemetricsCapability = Service & {
   code: string;
   summary: string;
   features: string[];
@@ -30,18 +30,18 @@ export type CapabilityPlaceholder = Service & {
   iconName: string;
 };
 
-export type IndustryPlaceholder = Industry & {
+export type AcemetricsIndustry = Industry & {
   code: string;
   imagePlaceholder: string;
 };
 
-export type TestimonialPlaceholder = Testimonial & {
+export type AcemetricsTestimonial = Testimonial & {
   quotePlaceholder: string;
   sectorGroup: string;
 };
 
-// Map Relational CMS Engine Store to View Layer Models
-export const PLACEHOLDER_PROJECTS: ProjectPlaceholder[] = PROJECTS_STORE.map((p, idx) => ({
+// Production Acemetrics Model Mappings
+export const ACEMETRICS_PROJECTS: AcemetricsProject[] = PROJECTS_STORE.map((p, idx) => ({
   ...p,
   code: `0${idx + 1}`,
   category: p.title.includes('Water') || p.title.includes('Monolith') || p.title.includes('Stage')
@@ -63,7 +63,7 @@ export const PLACEHOLDER_PROJECTS: ProjectPlaceholder[] = PROJECTS_STORE.map((p,
   technicalStack: (p.hardwareUsed || []).slice(0, 3).concat((p.softwareUsed || []).slice(0, 2)),
 }));
 
-export const PLACEHOLDER_CAPABILITIES: CapabilityPlaceholder[] = SERVICES_STORE.map((s, idx) => ({
+export const ACEMETRICS_CAPABILITIES: AcemetricsCapability[] = SERVICES_STORE.map((s, idx) => ({
   ...s,
   code: `0${idx + 1}`,
   summary: s.description,
@@ -72,26 +72,19 @@ export const PLACEHOLDER_CAPABILITIES: CapabilityPlaceholder[] = SERVICES_STORE.
   iconName: idx === 0 ? 'Box' : idx === 1 ? 'Cpu' : 'Waves',
 }));
 
-export const PLACEHOLDER_INDUSTRIES: IndustryPlaceholder[] = INDUSTRIES_STORE.map((i, idx) => ({
+export const ACEMETRICS_INDUSTRIES: AcemetricsIndustry[] = INDUSTRIES_STORE.map((i, idx) => ({
   ...i,
   code: `0${idx + 1}`,
   imagePlaceholder: i.coverImage,
 }));
 
-export const PLACEHOLDER_TESTIMONIALS: TestimonialPlaceholder[] = TESTIMONIALS_STORE.map((t) => ({
+export const ACEMETRICS_TESTIMONIALS: AcemetricsTestimonial[] = TESTIMONIALS_STORE.map((t) => ({
   ...t,
   quotePlaceholder: t.quote,
   sectorGroup: 'Acemetrics Client Partner',
 }));
 
-export const STUDIO_METRICS = [
-  { label: 'Global Permanent Sites', value: '30+', unit: 'Sites' },
-  { label: 'Response Latency', value: '< 0.4', unit: 'ms' },
-  { label: 'Operational Permanence', value: '99.99', unit: '%' },
-  { label: 'Custom Systems Engineering', value: '100', unit: '%' },
-];
-
-export const LOGO_PLACEHOLDERS = [
+export const ACEMETRICS_CLIENT_LOGOS = [
   { id: 'logo-1', name: 'Lulu Retail Group' },
   { id: 'logo-2', name: 'National Heritage Trust' },
   { id: 'logo-3', name: 'Apex Tech Parks' },
@@ -99,3 +92,22 @@ export const LOGO_PLACEHOLDERS = [
   { id: 'logo-5', name: 'AeroTransit Global' },
   { id: 'logo-6', name: 'Horizon Health Systems' },
 ];
+
+export const STUDIO_METRICS = [
+  { label: 'Global Permanent Sites', value: '30+', unit: 'Sites' },
+  { label: 'Response Latency', value: '< 0.4', unit: 'ms' },
+  { label: 'Operational Permanence', value: '99.99', unit: '%' },
+  { label: 'Custom Precision Systems', value: '100', unit: '%' },
+];
+
+// Backwards-Compatible Export Aliases
+export type ProjectPlaceholder = AcemetricsProject;
+export type CapabilityPlaceholder = AcemetricsCapability;
+export type IndustryPlaceholder = AcemetricsIndustry;
+export type TestimonialPlaceholder = AcemetricsTestimonial;
+
+export const PLACEHOLDER_PROJECTS = ACEMETRICS_PROJECTS;
+export const PLACEHOLDER_CAPABILITIES = ACEMETRICS_CAPABILITIES;
+export const PLACEHOLDER_INDUSTRIES = ACEMETRICS_INDUSTRIES;
+export const PLACEHOLDER_TESTIMONIALS = ACEMETRICS_TESTIMONIALS;
+export const LOGO_PLACEHOLDERS = ACEMETRICS_CLIENT_LOGOS;
