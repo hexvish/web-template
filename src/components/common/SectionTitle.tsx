@@ -25,27 +25,27 @@ export const SectionTitle: React.FC<SectionTitleProps> = ({
   };
 
   return (
-    <div className={`flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-20 ${className}`}>
-      <div className={`flex flex-col max-w-3xl ${alignStyles[align]}`}>
+    <div className={`flex flex-col md:flex-row md:items-end justify-between gap-8 mb-14 md:mb-24 ${className}`}>
+      <div className={`flex flex-col max-w-4xl ${alignStyles[align]}`}>
         {index && (
           <motion.div
             initial={{ opacity: 0, x: -10 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="flex items-center gap-2 font-mono-tech text-xs md:text-sm uppercase tracking-widest text-[#00F0FF] mb-3"
+            transition={{ duration: 0.6 }}
+            className="flex items-center gap-3 font-mono-tech text-xs uppercase tracking-widest text-[#E2DFD8] mb-4"
           >
-            <span className="w-2 h-0.5 bg-[#00F0FF]" />
-            <span>[ SECTION_{index} ]</span>
+            <span className="w-6 h-[1px] bg-[#E2DFD8]" />
+            <span>EXHIBITION {index}</span>
           </motion.div>
         )}
 
         <motion.h2
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#F3F4F6] leading-[1.05]"
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F7F6F4] leading-[1.02]"
         >
           {title}
         </motion.h2>
@@ -55,8 +55,8 @@ export const SectionTitle: React.FC<SectionTitleProps> = ({
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-4 text-base md:text-lg text-[#9CA3AF] max-w-2xl font-normal leading-relaxed"
+            transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-5 text-base md:text-xl text-[#C5C2BD] max-w-2xl font-light leading-relaxed"
           >
             {subtitle}
           </motion.p>
@@ -68,7 +68,7 @@ export const SectionTitle: React.FC<SectionTitleProps> = ({
           initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
           className="shrink-0"
         >
           {action}

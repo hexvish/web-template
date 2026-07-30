@@ -15,19 +15,19 @@ export const Tag: React.FC<TagProps> = ({
 }) => {
   const sizeStyles = {
     sm: 'px-2 py-0.5 text-[10px]',
-    md: 'px-2.5 py-1 text-xs',
+    md: 'px-3 py-1 text-xs',
   };
 
   const variantStyles = {
-    titanium: 'bg-[#1D212A] text-[#9CA3AF] border border-[#2E3440]',
-    accent: 'bg-[#00F0FF]/10 text-[#00F0FF] border border-[#00F0FF]/30',
-    subtle: 'bg-white/5 text-[#F3F4F6] border border-white/10',
-    outline: 'bg-transparent text-[#9CA3AF] border border-[#2E3440]',
+    titanium: 'bg-[#181820] text-[#C5C2BD] border border-white/10',
+    accent: 'bg-white/10 text-[#F7F6F4] border border-white/20',
+    subtle: 'bg-white/5 text-[#F7F6F4] border border-white/10',
+    outline: 'bg-transparent text-[#C5C2BD] border border-white/15',
   };
 
   return (
     <span
-      className={`inline-flex items-center font-mono-tech uppercase tracking-wider rounded-sm select-none ${sizeStyles[size]} ${variantStyles[variant]} ${className}`}
+      className={`inline-flex items-center font-mono-tech uppercase tracking-widest rounded-sm select-none ${sizeStyles[size]} ${variantStyles[variant]} ${className}`}
     >
       {children}
     </span>

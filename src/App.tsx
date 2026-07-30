@@ -1,8 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
-import { DesignSystemInspector } from '@/components/DesignSystemInspector';
 
 import { HomePage } from '@/pages/HomePage';
 import { WorkListingPage } from '@/pages/WorkListingPage';
@@ -12,14 +11,12 @@ import { AboutPage } from '@/pages/AboutPage';
 import { ContactPage } from '@/pages/ContactPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 
-import { PLACEHOLDER_PROJECTS, ProjectPlaceholder } from '@/data/placeholderData';
+import { ProjectPlaceholder } from '@/data/placeholderData';
 
 export function App() {
   const [activePage, setActivePage] = useState<string>('home');
   const [selectedProject, setSelectedProject] = useState<ProjectPlaceholder | null>(null);
-  const [inspectorOpen, setInspectorOpen] = useState<boolean>(false);
 
-  // Handle direct navigation to project detail
   const handleSelectProject = (project: ProjectPlaceholder) => {
     setSelectedProject(project);
     setActivePage('project-detail');
@@ -35,15 +32,14 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#090A0F] text-[#F3F4F6] flex flex-col font-sans selection:bg-[#00F0FF] selection:text-[#090A0F] grain-overlay">
-      {/* Top Navbar */}
+    <div className="min-h-screen bg-[#070709] text-[#F7F6F4] flex flex-col font-sans selection:bg-[#E2DFD8] selection:text-[#070709] grain-overlay">
+      {/* Top Gallery Navigation */}
       <Navbar
         activePage={activePage}
         onNavigate={handleNavigate}
-        onToggleInspector={() => setInspectorOpen(true)}
       />
 
-      {/* Main Page View Switcher with Framer Motion Smooth Transitions */}
+      {/* Main Exhibition Page Views */}
       <main className="flex-grow">
         <AnimatePresence mode="wait">
           <motion.div
@@ -51,7 +47,7 @@ export function App() {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -15 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           >
             {activePage === 'home' && (
               <HomePage
@@ -87,14 +83,8 @@ export function App() {
         </AnimatePresence>
       </main>
 
-      {/* Footer */}
+      {/* Gallery Footer */}
       <Footer onNavigate={handleNavigate} />
-
-      {/* Design System Token Inspector Drawer */}
-      <DesignSystemInspector
-        isOpen={inspectorOpen}
-        onClose={() => setInspectorOpen(false)}
-      />
     </div>
   );
 }

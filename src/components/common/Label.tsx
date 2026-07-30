@@ -14,10 +14,10 @@ export const Label: React.FC<LabelProps> = ({
   indicator = true,
 }) => {
   return (
-    <div className={`inline-flex items-center gap-2 font-mono-tech text-xs uppercase tracking-widest text-[#9CA3AF] ${className}`}>
-      {indicator && <span className="w-1.5 h-1.5 rounded-full bg-[#00F0FF] animate-pulse" />}
-      {index && <span className="text-[#6B7280]">{index} //</span>}
-      <span className="text-[#F3F4F6]">{text}</span>
+    <div className={`inline-flex items-center gap-2 font-mono-tech text-xs uppercase tracking-widest text-[#C5C2BD] ${className}`}>
+      {indicator && <span className="w-1.5 h-1.5 rounded-full bg-[#E2DFD8]" />}
+      {index && <span className="text-[#7E7C77]">{index} //</span>}
+      <span className="text-[#F7F6F4]">{text}</span>
     </div>
   );
 };

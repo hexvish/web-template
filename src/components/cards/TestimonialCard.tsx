@@ -13,28 +13,28 @@ export const TestimonialCard: React.FC<TestimonialCardProps> = ({ testimonial })
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-      className="bg-[#111319] border border-white/[0.07] hover:border-[#00F0FF]/30 transition-all duration-300 rounded-sm p-8 md:p-10 relative overflow-hidden corner-crosshairs"
+      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+      className="bg-[#0E0E12] border border-white/10 hover:border-white/30 transition-all duration-500 rounded-sm p-10 md:p-12 relative overflow-hidden"
     >
-      <Quote className="w-10 h-10 text-[#00F0FF]/20 absolute top-6 right-6 pointer-events-none" />
+      <Quote className="w-12 h-12 text-white/10 absolute top-8 right-8 pointer-events-none" />
 
-      <p className="font-display text-lg md:text-xl text-[#F3F4F6] italic leading-relaxed mb-8 relative z-10">
+      <p className="font-display text-xl md:text-2xl text-[#F7F6F4] font-light italic leading-relaxed mb-10 relative z-10">
         {testimonial.quotePlaceholder}
       </p>
 
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-white/[0.05] relative z-10">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-8 border-t border-white/[0.08] relative z-10">
         <div>
-          <div className="font-mono-tech text-xs text-[#00F0FF] font-semibold">
+          <div className="font-mono-tech text-xs text-[#E2DFD8] font-bold uppercase tracking-wider">
             {testimonial.authorTitle}
           </div>
-          <div className="font-mono-tech text-xs text-[#9CA3AF] mt-0.5">
+          <div className="font-mono-tech text-xs text-[#7E7C77] mt-1">
             {testimonial.sectorGroup}
           </div>
         </div>
 
-        <div className="inline-flex items-center gap-2 bg-[#090A0F] border border-white/10 px-3 py-1.5 rounded-sm">
-          <ShieldCheck className="w-4 h-4 text-[#00F0FF]" />
-          <span className="font-mono-tech text-[10px] text-white uppercase tracking-wider">
+        <div className="inline-flex items-center gap-2 bg-[#070709] border border-white/15 px-4 py-2 rounded-sm">
+          <ShieldCheck className="w-4 h-4 text-[#E2DFD8]" />
+          <span className="font-mono-tech text-[10px] text-white uppercase tracking-widest">
             {testimonial.metricImpact}
           </span>
         </div>

@@ -21,8 +21,8 @@ export const AmbientParticles: React.FC = () => {
 
     window.addEventListener('resize', handleResize);
 
-    // Particle setup
-    const particleCount = Math.min(Math.floor(width / 25), 50);
+    // Particle setup - Soft Pearl & Alabaster Light Nodes
+    const particleCount = Math.min(Math.floor(width / 30), 40);
     const particles: Array<{
       x: number;
       y: number;
@@ -37,11 +37,11 @@ export const AmbientParticles: React.FC = () => {
       particles.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.3,
-        vy: (Math.random() - 0.5) * 0.3,
-        radius: Math.random() * 1.8 + 0.8,
-        alpha: Math.random() * 0.4 + 0.1,
-        baseAlpha: Math.random() * 0.4 + 0.1,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: (Math.random() - 0.5) * 0.25,
+        radius: Math.random() * 1.6 + 0.6,
+        alpha: Math.random() * 0.35 + 0.1,
+        baseAlpha: Math.random() * 0.35 + 0.1,
       });
     }
 
@@ -58,22 +58,22 @@ export const AmbientParticles: React.FC = () => {
     const render = () => {
       ctx.clearRect(0, 0, width, height);
 
-      // Render subtle volumetric ambient glows
+      // Render subtle warm volumetric ambient glow
       const radialGlow = ctx.createRadialGradient(
         mouseX,
         mouseY,
         0,
         mouseX,
         mouseY,
-        width * 0.45
+        width * 0.5
       );
-      radialGlow.addColorStop(0, 'rgba(0, 240, 255, 0.04)');
-      radialGlow.addColorStop(0.5, 'rgba(17, 19, 25, 0.02)');
-      radialGlow.addColorStop(1, 'rgba(9, 10, 15, 0)');
+      radialGlow.addColorStop(0, 'rgba(226, 223, 216, 0.035)');
+      radialGlow.addColorStop(0.5, 'rgba(14, 14, 18, 0.015)');
+      radialGlow.addColorStop(1, 'rgba(7, 7, 9, 0)');
       ctx.fillStyle = radialGlow;
       ctx.fillRect(0, 0, width, height);
 
-      // Update and draw particles
+      // Update and draw floating light nodes
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
         p.x += p.vx;
@@ -84,38 +84,37 @@ export const AmbientParticles: React.FC = () => {
         if (p.y < 0) p.y = height;
         if (p.y > height) p.y = 0;
 
-        // Mouse proximity glow boost
         const dx = mouseX - p.x;
         const dy = mouseY - p.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 180) {
-          p.alpha = Math.min(0.7, p.baseAlpha + (1 - dist / 180) * 0.4);
+        if (dist < 200) {
+          p.alpha = Math.min(0.65, p.baseAlpha + (1 - dist / 200) * 0.35);
         } else {
           p.alpha = p.baseAlpha;
         }
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(0, 240, 255, ${p.alpha})`;
-        ctx.shadowBlur = 12;
-        ctx.shadowColor = 'rgba(0, 240, 255, 0.5)';
+        ctx.fillStyle = `rgba(247, 246, 244, ${p.alpha})`;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = 'rgba(247, 246, 244, 0.4)';
         ctx.fill();
         ctx.shadowBlur = 0;
 
-        // Draw ultra-subtle constellation links between close particles
+        // Subtle connections
         for (let j = i + 1; j < particles.length; j++) {
           const p2 = particles[j];
           const ldx = p.x - p2.x;
           const ldy = p.y - p2.y;
           const ldist = Math.sqrt(ldx * ldx + ldy * ldy);
 
-          if (ldist < 140) {
-            const lineAlpha = (1 - ldist / 140) * 0.08;
+          if (ldist < 130) {
+            const lineAlpha = (1 - ldist / 130) * 0.06;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = `rgba(0, 240, 255, ${lineAlpha})`;
-            ctx.lineWidth = 0.6;
+            ctx.strokeStyle = `rgba(226, 223, 216, ${lineAlpha})`;
+            ctx.lineWidth = 0.5;
             ctx.stroke();
           }
         }
@@ -136,7 +135,7 @@ export const AmbientParticles: React.FC = () => {
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 pointer-events-none z-0 opacity-80"
+      className="fixed inset-0 pointer-events-none z-0 opacity-75"
     />
   );
 };
