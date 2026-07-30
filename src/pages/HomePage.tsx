@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, ChevronDown } from 'lucide-react';
-import { PLACEHOLDER_PROJECTS, PLACEHOLDER_CAPABILITIES, PLACEHOLDER_INDUSTRIES, PLACEHOLDER_TESTIMONIALS, STUDIO_METRICS, ProjectPlaceholder } from '@/data/placeholderData';
+import { PLACEHOLDER_PROJECTS, PLACEHOLDER_CAPABILITIES, PLACEHOLDER_INDUSTRIES, PLACEHOLDER_TESTIMONIALS, ProjectPlaceholder } from '@/data/placeholderData';
 import { SectionTitle } from '@/components/common/SectionTitle';
 import { ProjectCard } from '@/components/cards/ProjectCard';
 import { BentoCard } from '@/components/cards/BentoCard';
@@ -36,43 +36,30 @@ export const HomePage: React.FC<HomePageProps> = ({
       <CursorGlow />
 
       {/* ========================================================================= */}
-      {/* FULLSCREEN ATMOSPHERIC CINEMATIC EXHIBITION HERO */}
+      {/* 1. HERO SECTION (WONDER) */}
       {/* ========================================================================= */}
       <section className="relative min-h-[100vh] flex flex-col justify-between pt-36 pb-20 overflow-hidden border-b border-white/[0.08] z-10">
-        {/* Volumetric Radial Warm Light Glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1100px] h-[550px] bg-[#E2DFD8]/5 blur-[200px] rounded-full pointer-events-none" />
+        {/* Volumetric Warm Lighting Gradient */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1100px] h-[550px] bg-[#E2DFD8]/5 blur-[220px] rounded-full pointer-events-none" />
 
-        {/* Ambient Dark Backdrop Image with Vignette */}
+        {/* Fullscreen Cinematic Image Backdrop */}
         <div className="absolute inset-0 z-0 opacity-30 pointer-events-none">
           <img
             src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?q=80&w=2000&auto=format&fit=crop"
             alt="Spatial Installation Background"
             className="w-full h-full object-cover filter brightness-75 contrast-125 scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#070709] via-[#070709]/75 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#070709] via-[#070709]/70 to-transparent" />
         </div>
 
         <div className="relative z-10 max-w-[1480px] mx-auto px-6 sm:px-10 lg:px-16 w-full my-auto">
-          {/* Top Status Pill */}
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9 }}
-            className="flex items-center gap-3 mb-10"
-          >
-            <div className="inline-flex items-center gap-2 bg-[#0E0E12]/90 backdrop-blur-xl border border-white/15 px-5 py-2 rounded-full font-mono-tech text-xs text-[#E2DFD8] tracking-widest uppercase">
-              <span className="w-2 h-2 rounded-full bg-[#E2DFD8] animate-pulse" />
-              <span>EXPERIENTIAL ARCHITECTURE & LIGHT</span>
-            </div>
-          </motion.div>
-
-          {/* Main Editorial Headline */}
-          <div className="max-w-6xl">
+          <div className="max-w-5xl">
+            {/* Title */}
             <motion.h1
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-              className="font-display text-5xl sm:text-7xl md:text-8xl lg:text-[100px] font-bold tracking-tight text-white leading-[0.92] mb-10"
+              className="font-display text-5xl sm:text-7xl md:text-8xl lg:text-[100px] font-bold tracking-tight text-white leading-[0.92] mb-8"
             >
               PHYSICAL SPACES. <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-[#F7F6F4] to-[#C5C2BD]">
@@ -80,16 +67,17 @@ export const HomePage: React.FC<HomePageProps> = ({
               </span>
             </motion.h1>
 
+            {/* Two-Line Description */}
             <motion.p
               initial={{ opacity: 0, y: 25 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1.1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="text-lg sm:text-2xl lg:text-3xl text-[#C5C2BD] max-w-4xl font-light leading-relaxed mb-14"
+              className="text-lg sm:text-2xl lg:text-3xl text-[#C5C2BD] max-w-3xl font-light leading-relaxed mb-12"
             >
               We design and engineer physical spaces where light, sound, and kinetic hardware dissolve into extraordinary human experiences.
             </motion.p>
 
-            {/* Action Triggers */}
+            {/* Two CTAs */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -102,30 +90,22 @@ export const HomePage: React.FC<HomePageProps> = ({
                 icon={ArrowUpRight}
                 onClick={() => onNavigate('work')}
               >
-                [ EXPLORE EXHIBITIONS ]
+                [ EXPLORE INSTALLATIONS ]
               </Button>
 
               <Button
                 variant="secondary"
                 size="lg"
-                onClick={() => onNavigate('capabilities')}
+                onClick={() => onNavigate('contact')}
               >
-                [ STUDIO CAPABILITIES ]
+                [ INQUIRE ]
               </Button>
             </motion.div>
           </div>
         </div>
 
         {/* Scroll Indicator */}
-        <div className="relative z-10 max-w-[1480px] mx-auto px-6 sm:px-10 lg:px-16 w-full flex items-center justify-between pt-12 border-t border-white/10">
-          <div className="flex items-center gap-10 font-mono-tech text-xs text-[#C5C2BD]">
-            {STUDIO_METRICS.slice(0, 2).map((m, i) => (
-              <span key={i} className="hidden sm:inline">
-                {m.label}: <strong className="text-[#F7F6F4] font-semibold">{m.value} {m.unit}</strong>
-              </span>
-            ))}
-          </div>
-
+        <div className="relative z-10 max-w-[1480px] mx-auto px-6 sm:px-10 lg:px-16 w-full flex items-center justify-end pt-12 border-t border-white/10">
           <button
             onClick={scrollToContent}
             className="flex items-center gap-3 font-mono-tech text-xs text-[#C5C2BD] hover:text-white transition-colors uppercase tracking-widest"
@@ -144,11 +124,10 @@ export const HomePage: React.FC<HomePageProps> = ({
       </div>
 
       {/* ========================================================================= */}
-      {/* FEATURED PROJECTS (SHOWCASE) */}
+      {/* 2. FEATURED PROJECTS (CURIOSITY & PHOTOGRAPHY FIRST) */}
       {/* ========================================================================= */}
       <section className="relative z-10 py-32 md:py-48 max-w-[1480px] mx-auto px-6 sm:px-10 lg:px-16">
         <SectionTitle
-          index="01"
           title="SELECTED INSTALLATIONS"
           subtitle="A curated showcase of spatial computing, light architecture, and kinetic physical installations."
           action={
@@ -163,7 +142,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           }
         />
 
-        {/* Hero Bento Card */}
+        {/* Primary Hero Bento Card */}
         <div className="mb-16">
           <BentoCard
             project={featuredProjects[0]}
@@ -192,14 +171,13 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* ========================================================================= */}
-      {/* CORE ENGINEERING CAPABILITIES */}
+      {/* 3. CAPABILITIES TEASER (CONFIDENCE) */}
       {/* ========================================================================= */}
       <section className="relative z-10 py-32 md:py-48 bg-[#0E0E12]/80 backdrop-blur-md border-t border-white/[0.08]">
         <div className="max-w-[1480px] mx-auto px-6 sm:px-10 lg:px-16">
           <SectionTitle
-            index="02"
-            title="CAPABILITIES & ARCHITECTURE"
-            subtitle="System architectures spanning custom hardware fabrication, real-time light engines, wavefield acoustics, and operational permanence."
+            title="CAPABILITIES"
+            subtitle="Core technical disciplines driving permanent physical installations."
             action={
               <Button
                 variant="outline"
@@ -211,22 +189,27 @@ export const HomePage: React.FC<HomePageProps> = ({
             }
           />
 
+          {/* Editorial Capability Teaser Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {PLACEHOLDER_CAPABILITIES.map((cap, idx) => (
-              <FeatureCard key={cap.id} capability={cap} index={idx} />
+              <FeatureCard
+                key={cap.id}
+                capability={cap}
+                index={idx}
+                onSelect={() => onNavigate('capabilities')}
+              />
             ))}
           </div>
         </div>
       </section>
 
       {/* ========================================================================= */}
-      {/* TARGET SECTOR ARCHITECTURE */}
+      {/* 4. TARGET SECTORS (POSSIBILITY) */}
       {/* ========================================================================= */}
       <section className="relative z-10 py-32 md:py-48 max-w-[1480px] mx-auto px-6 sm:px-10 lg:px-16">
         <SectionTitle
-          index="03"
           title="TARGET SECTORS"
-          subtitle="Applications across luxury flagships, cultural museum landmarks, and mobility experience centers."
+          subtitle="Experiential applications across flagships, cultural museums, and research centers."
         />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -237,7 +220,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* ========================================================================= */}
-      {/* CLIENT TESTIMONIAL & RELIABILITY */}
+      {/* 5. TESTIMONIAL QUOTE */}
       {/* ========================================================================= */}
       <section className="relative z-10 py-28 bg-[#0E0E12]/90 border-y border-white/[0.08]">
         <div className="max-w-[1480px] mx-auto px-6 sm:px-10 lg:px-16">
@@ -250,7 +233,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* ========================================================================= */}
-      {/* CLOSING CTA */}
+      {/* 6. CLOSING CTA (INSPIRATION) */}
       {/* ========================================================================= */}
       <div className="relative z-10">
         <CTASection onInquire={() => onNavigate('contact')} />

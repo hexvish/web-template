@@ -11,7 +11,6 @@ interface SectionTitleProps {
 }
 
 export const SectionTitle: React.FC<SectionTitleProps> = ({
-  index,
   title,
   subtitle,
   align = 'left',
@@ -25,21 +24,8 @@ export const SectionTitle: React.FC<SectionTitleProps> = ({
   };
 
   return (
-    <div className={`flex flex-col md:flex-row md:items-end justify-between gap-8 mb-14 md:mb-24 ${className}`}>
+    <div className={`flex flex-col md:flex-row md:items-end justify-between gap-8 mb-14 md:mb-20 ${className}`}>
       <div className={`flex flex-col max-w-4xl ${alignStyles[align]}`}>
-        {index && (
-          <motion.div
-            initial={{ opacity: 0, x: -10 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="flex items-center gap-3 font-mono-tech text-xs uppercase tracking-widest text-[#E2DFD8] mb-4"
-          >
-            <span className="w-6 h-[1px] bg-[#E2DFD8]" />
-            <span>EXHIBITION {index}</span>
-          </motion.div>
-        )}
-
         <motion.h2
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -56,7 +42,7 @@ export const SectionTitle: React.FC<SectionTitleProps> = ({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-5 text-base md:text-xl text-[#C5C2BD] max-w-2xl font-light leading-relaxed"
+            className="mt-4 text-base md:text-xl text-[#C5C2BD] max-w-2xl font-light leading-relaxed"
           >
             {subtitle}
           </motion.p>

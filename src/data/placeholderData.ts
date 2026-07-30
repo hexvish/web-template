@@ -1,7 +1,7 @@
 /**
  * CENTRALIZED PLACEHOLDER DATASTORE
- * Exhibition-Grade Gallery Placeholders for Experiential Technology Studios.
- * Pure photography, spatial architectural scale, and evocative editorial text.
+ * Museum-Grade Editorial Content for Experiential Technology Studios.
+ * Visual-first, concise one-sentence teasers for the homepage, full specs for detail pages.
  */
 
 export interface ProjectPlaceholder {
@@ -22,7 +22,8 @@ export interface ProjectPlaceholder {
     unit: string;
   }[];
   technicalStack: string[];
-  description: string;
+  description: string; // One concise sentence for teaser
+  fullStory?: string;  // Detailed narrative for project page
   challengePlaceholder: string;
   solutionPlaceholder: string;
   featured: boolean;
@@ -33,7 +34,8 @@ export interface CapabilityPlaceholder {
   id: string;
   code: string;
   title: string;
-  summary: string;
+  summary: string; // One concise sentence for teaser
+  fullDescription?: string;
   features: string[];
   metricsSpec: string;
   iconName: string;
@@ -43,7 +45,7 @@ export interface IndustryPlaceholder {
   id: string;
   code: string;
   title: string;
-  description: string;
+  description: string; // One concise sentence
   useCases: string[];
   imagePlaceholder: string;
 }
@@ -61,7 +63,7 @@ export const PLACEHOLDER_PROJECTS: ProjectPlaceholder[] = [
     id: 'proj-01',
     code: '01',
     title: 'The Kinetic Monolith',
-    subtitle: 'Spatial Installation  •  Tokyo',
+    subtitle: 'Tokyo, Japan',
     category: 'Spatial Architecture',
     sector: 'Luxury Flagship Landmark',
     year: '2026',
@@ -80,7 +82,8 @@ export const PLACEHOLDER_PROJECTS: ProjectPlaceholder[] = [
       { label: 'Sensor Array Nodes', value: '128', unit: 'Units' },
     ],
     technicalStack: ['Volumetric Shaders', 'Kinetic Actuators', 'LiDAR Tracking', 'Spatial Soundfields'],
-    description: 'A responsive architectural monolith integrating physical kinetic movement with generative light projections, dissolving the boundary between physical space and digital volume.',
+    description: 'A responsive architectural monolith integrating physical kinetic movement with generative light projections.',
+    fullStory: 'A responsive architectural monolith integrating physical kinetic movement with generative light projections, dissolving the boundary between physical space and digital volume across a 1,450 m² flagship atrium in Tokyo.',
     challengePlaceholder: 'Synchronizing 120 physical motor arrays with localized spatial audio across a 1,450 m² exhibition volume without visible mechanical hardware.',
     solutionPlaceholder: 'Custom internal frame architecture paired with distributed edge compute nodes driving high-density volumetric visual shaders silently.',
     featured: true,
@@ -90,7 +93,7 @@ export const PLACEHOLDER_PROJECTS: ProjectPlaceholder[] = [
     id: 'proj-02',
     code: '02',
     title: 'Volumetric Optical Matrix',
-    subtitle: 'Light Architecture  •  London',
+    subtitle: 'London, UK',
     category: 'Real-Time Light Systems',
     sector: 'Enterprise Innovation Lab',
     year: '2026',
@@ -106,7 +109,8 @@ export const PLACEHOLDER_PROJECTS: ProjectPlaceholder[] = [
       { label: 'Light Engine Blades', value: '16', unit: 'Units' },
     ],
     technicalStack: ['Optical Beamforming', 'Multi-Layer Glass', 'Realtime Raytracing'],
-    description: 'Multi-layered optical beamforming matrix projecting floating volumetric data structures across an open-air architectural glass atrium.',
+    description: 'Multi-layered optical beamforming matrix projecting floating volumetric light structures.',
+    fullStory: 'Multi-layered optical beamforming matrix projecting floating volumetric light structures across an open-air architectural glass atrium.',
     challengePlaceholder: 'High ambient sunlight requiring extreme beam brightness while maintaining high spatial color accuracy across multi-angle viewpoints.',
     solutionPlaceholder: 'Multi-projector edge blending with active polarization filters and real-time environment camera feedback loops.',
     featured: true,
@@ -116,7 +120,7 @@ export const PLACEHOLDER_PROJECTS: ProjectPlaceholder[] = [
     id: 'proj-03',
     code: '03',
     title: 'Acoustic Soundfield Pavilion',
-    subtitle: 'Immersive Audio  •  New York',
+    subtitle: 'New York, USA',
     category: 'Spatial Audio Architecture',
     sector: 'Museum & Cultural Gallery',
     year: '2025',
@@ -132,7 +136,8 @@ export const PLACEHOLDER_PROJECTS: ProjectPlaceholder[] = [
       { label: 'Position Precision', value: '1.2', unit: 'cm' },
     ],
     technicalStack: ['Wavefield Synthesis', 'Phased Sound Arrays', 'Dante Audio over IP'],
-    description: 'Wavefield synthesis audio architecture producing acoustic objects isolated within precise physical coordinates across an exhibition hall.',
+    description: 'Wavefield synthesis audio architecture producing acoustic objects isolated within physical space.',
+    fullStory: 'Wavefield synthesis audio architecture producing acoustic objects isolated within precise physical coordinates across an exhibition hall.',
     challengePlaceholder: 'Isolating multiple simultaneous localized soundscapes within an open-plan acoustic architectural footprint.',
     solutionPlaceholder: 'Phased-array speaker arrays with dynamic beamforming DSP and ceiling micro-perforated acoustic dampening panels.',
     featured: true,
@@ -142,7 +147,7 @@ export const PLACEHOLDER_PROJECTS: ProjectPlaceholder[] = [
     id: 'proj-04',
     code: '04',
     title: 'Sub-Millisecond Haptic Surface',
-    subtitle: 'Tactile Pavilion  •  Munich',
+    subtitle: 'Munich, Germany',
     category: 'Sensory Hardware R&D',
     sector: 'Automotive Research Center',
     year: '2025',
@@ -157,7 +162,8 @@ export const PLACEHOLDER_PROJECTS: ProjectPlaceholder[] = [
       { label: 'Dynamic Force', value: '500', unit: 'N' },
     ],
     technicalStack: ['Piezoelectric Actuators', 'Composite Floor Panels', 'Tactile Waveforms'],
-    description: 'Modular flooring platform engineered with piezoelectric actuators delivering tactile haptic waveforms synchronized with ambient light environments.',
+    description: 'Modular flooring platform delivering tactile haptic waveforms synchronized with ambient light.',
+    fullStory: 'Modular flooring platform engineered with piezoelectric actuators delivering tactile haptic waveforms synchronized with ambient light environments.',
     challengePlaceholder: 'Engineering high-durability floor plates capable of supporting heavy foot traffic while preserving ultra-sensitive tactile fidelity.',
     solutionPlaceholder: 'Aerospace-grade titanium composite plates with underlying isolated dampener springs and real-time load cell monitoring.',
     featured: false,
@@ -166,7 +172,7 @@ export const PLACEHOLDER_PROJECTS: ProjectPlaceholder[] = [
     id: 'proj-05',
     code: '05',
     title: 'Reactive LED Canopy',
-    subtitle: 'Architectural Ceiling  •  Singapore',
+    subtitle: 'Singapore',
     category: 'Spatial Light Architecture',
     sector: 'Landmark Tower Atrium',
     year: '2025',
@@ -181,7 +187,8 @@ export const PLACEHOLDER_PROJECTS: ProjectPlaceholder[] = [
       { label: 'Operational Permanence', value: '99.99', unit: '%' },
     ],
     technicalStack: ['Micro-LED Panels', 'Atmospheric Telemetry', 'Liquid Cooling'],
-    description: 'Ultra-fine pixel pitch canopy simulating natural atmospheric phenomena through real-time solar position and cloud density telemetry.',
+    description: 'Ultra-fine pixel pitch canopy simulating natural atmospheric phenomena in real time.',
+    fullStory: 'Ultra-fine pixel pitch canopy simulating natural atmospheric phenomena through real-time solar position and cloud density telemetry.',
     challengePlaceholder: 'Heat dissipation in a sealed architectural ceiling cavity while maintaining continuous 24/7 operation.',
     solutionPlaceholder: 'Liquid-cooled modular aluminum heat sinks integrated with automated secondary fan telemetry loops.',
     featured: false,
@@ -190,7 +197,7 @@ export const PLACEHOLDER_PROJECTS: ProjectPlaceholder[] = [
     id: 'proj-06',
     code: '06',
     title: 'Biometric Generative Tunnel',
-    subtitle: 'Sensory Tunnel  •  Dubai',
+    subtitle: 'Dubai, UAE',
     category: 'Interactive Environments',
     sector: 'International Pavilion',
     year: '2026',
@@ -205,7 +212,8 @@ export const PLACEHOLDER_PROJECTS: ProjectPlaceholder[] = [
       { label: 'Generative Variations', value: 'Infinite', unit: 'States' },
     ],
     technicalStack: ['Computer Vision', 'Thermal Depth Array', 'Generative Acoustics'],
-    description: 'An immersive architectural tunnel generating bespoke algorithmic audio-visual compositions based on collective visitor movement.',
+    description: 'Generative architectural tunnel creating algorithmic compositions from visitor movement.',
+    fullStory: 'An immersive architectural tunnel generating bespoke algorithmic audio-visual compositions based on collective visitor movement.',
     challengePlaceholder: 'Tracking multi-person biometric signals in dense crowd conditions without friction or wearable sensors.',
     solutionPlaceholder: 'Non-contact thermal camera arrays and computer vision pulse analysis algorithms embedded seamlessly in wall reveals.',
     featured: false,
@@ -216,8 +224,8 @@ export const PLACEHOLDER_CAPABILITIES: CapabilityPlaceholder[] = [
   {
     id: 'cap-01',
     code: '01',
-    title: 'Spatial Architecture & Structural Rigging',
-    summary: 'Designing custom physical enclosures, kinetic actuators, and sensor arrays tailored for permanent architectural integration.',
+    title: 'Spatial Architecture & Hardware Systems',
+    summary: 'Designing custom physical enclosures, kinetic actuators, and sensor arrays for permanent architectural integration.',
     features: [
       'Precision CNC Titanium & Aluminum Rigging',
       'Multi-Channel Depth & LiDAR Sensor Arrays',
@@ -230,8 +238,8 @@ export const PLACEHOLDER_CAPABILITIES: CapabilityPlaceholder[] = [
   {
     id: 'cap-02',
     code: '02',
-    title: 'Real-Time Graphics & Light Engines',
-    summary: 'High-fidelity realtime rendering pipelines optimized for ultra-high pixel counts, multi-display canvas blending, and raytracing.',
+    title: 'Real-Time Light & Generative Engines',
+    summary: 'High-fidelity realtime rendering pipelines optimized for ultra-high pixel counts, multi-display blending, and raytracing.',
     features: [
       'Custom Volumetric Shader & Physics Engines',
       'Multi-Display Frame-Sync Canvas Architecture',
@@ -276,7 +284,7 @@ export const PLACEHOLDER_INDUSTRIES: IndustryPlaceholder[] = [
     id: 'ind-01',
     code: '01',
     title: 'Architecture & Museums',
-    description: 'Permanent media architecture and interactive narrative installations for global cultural institutions and landmark buildings.',
+    description: 'Permanent media architecture and interactive narrative installations for global cultural institutions.',
     useCases: ['Media Architecture Facades', 'Immersive Exhibition Halls', 'Spatial Sound Pavilions'],
     imagePlaceholder: 'https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800&auto=format&fit=crop',
   },
@@ -284,7 +292,7 @@ export const PLACEHOLDER_INDUSTRIES: IndustryPlaceholder[] = [
     id: 'ind-02',
     code: '02',
     title: 'Luxury Flagships & Retail',
-    description: 'High-touch sensory environments and responsive kinetic displays elevating physical brand experience spaces.',
+    description: 'High-touch sensory environments and responsive kinetic displays elevating physical brand spaces.',
     useCases: ['Kinetic Product Stages', 'Interactive Light Portals', 'Responsive Brand Sanctuaries'],
     imagePlaceholder: 'https://images.unsplash.com/photo-1508739773434-c26b3d09e071?q=80&w=800&auto=format&fit=crop',
   },
@@ -292,7 +300,7 @@ export const PLACEHOLDER_INDUSTRIES: IndustryPlaceholder[] = [
     id: 'ind-03',
     code: '03',
     title: 'Automotive & Mobility R&D',
-    description: 'High-rate sensor telemetry, physical-digital simulator cockpits, and real-time volumetric display systems.',
+    description: 'High-rate sensor telemetry, physical-digital cockpits, and real-time volumetric display systems.',
     useCases: ['Haptic Testing Rigs', 'Volumetric Wind-Tunnel Lights', 'Spatial Simulator Cockpits'],
     imagePlaceholder: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=800&auto=format&fit=crop',
   },
@@ -300,7 +308,7 @@ export const PLACEHOLDER_INDUSTRIES: IndustryPlaceholder[] = [
     id: 'ind-04',
     code: '04',
     title: 'Enterprise Innovation Labs',
-    description: 'Next-generation command environments, volumetric data visualization, and multi-user spatial collaboration spaces.',
+    description: 'Next-generation command environments, volumetric data visualization, and spatial collaboration spaces.',
     useCases: ['Telemetry Monoliths', 'Immersive Command Rooms', 'Generative Experience Centers'],
     imagePlaceholder: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=800&auto=format&fit=crop',
   },
@@ -309,17 +317,17 @@ export const PLACEHOLDER_INDUSTRIES: IndustryPlaceholder[] = [
 export const PLACEHOLDER_TESTIMONIALS: TestimonialPlaceholder[] = [
   {
     id: 'test-01',
-    quotePlaceholder: '"The physical execution and low-latency light control transformed our atrium into a breathtaking living sculpture."',
+    quotePlaceholder: '"The physical execution and low-latency light control transformed our atrium into a living sculpture."',
     authorTitle: 'Director of Experiential Design',
     sectorGroup: 'Global Architectural Group',
-    metricImpact: '100% Reliability Over 365 Days',
+    metricImpact: '100% Operational Permanence',
   },
   {
     id: 'test-02',
-    quotePlaceholder: '"Their custom volumetric shader engine enabled us to deliver real-time spatial graphics at scale without dropping a single frame."',
+    quotePlaceholder: '"Their volumetric shader engine enabled real-time spatial graphics without dropping a single frame."',
     authorTitle: 'Chief Creative Officer',
     sectorGroup: 'Luxury Retail Group',
-    metricImpact: '240 FPS Realtime Performance',
+    metricImpact: '240 FPS Realtime Fidelity',
   },
 ];
 

@@ -1,11 +1,12 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Box, Cpu, Waves, Activity, CheckCircle2, LucideIcon } from 'lucide-react';
+import { Box, Cpu, Waves, Activity, ArrowRight, LucideIcon } from 'lucide-react';
 import { CapabilityPlaceholder } from '@/data/placeholderData';
 
 interface FeatureCardProps {
   capability: CapabilityPlaceholder;
   index: number;
+  onSelect?: () => void;
 }
 
 const iconMap: Record<string, LucideIcon> = {
@@ -15,7 +16,7 @@ const iconMap: Record<string, LucideIcon> = {
   Activity,
 };
 
-export const FeatureCard: React.FC<FeatureCardProps> = ({ capability, index }) => {
+export const FeatureCard: React.FC<FeatureCardProps> = ({ capability, index, onSelect }) => {
   const IconComponent = iconMap[capability.iconName] || Cpu;
 
   return (
@@ -24,42 +25,27 @@ export const FeatureCard: React.FC<FeatureCardProps> = ({ capability, index }) =
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.8, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
-      className="group relative bg-[#0E0E12] border border-white/10 hover:border-white/30 transition-all duration-700 rounded-sm p-8 flex flex-col justify-between"
+      onClick={onSelect}
+      className="group relative bg-[#0E0E12] border border-white/10 hover:border-white/30 transition-all duration-700 rounded-sm p-8 md:p-10 flex flex-col justify-between cursor-pointer"
     >
       <div>
-        {/* Header Index & Icon */}
-        <div className="flex items-center justify-between mb-8">
-          <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-sm bg-[#181820] border border-white/15 flex items-center justify-center text-[#E2DFD8] group-hover:bg-[#F7F6F4] group-hover:text-[#070709] transition-colors duration-500">
-              <IconComponent className="w-5 h-5" />
-            </div>
-            <span className="font-mono-tech text-xs text-[#7E7C77]">
-              0{index + 1}
-            </span>
-          </div>
-
-          <span className="font-mono-tech text-[10px] text-[#C5C2BD] bg-white/5 px-2.5 py-1 border border-white/10 rounded-sm uppercase tracking-widest">
-            {capability.metricsSpec}
-          </span>
+        {/* Large Visual Icon Header */}
+        <div className="w-14 h-14 rounded-sm bg-[#181820] border border-white/15 flex items-center justify-center text-[#E2DFD8] group-hover:bg-[#F7F6F4] group-hover:text-[#070709] transition-colors duration-500 mb-8">
+          <IconComponent className="w-6 h-6" />
         </div>
 
-        <h3 className="font-display text-2xl font-bold text-white mb-4 group-hover:text-[#E2DFD8] transition-colors">
+        <h3 className="font-display text-2xl font-bold text-white mb-3 group-hover:text-[#E2DFD8] transition-colors leading-tight">
           {capability.title}
         </h3>
 
-        <p className="text-sm text-[#C5C2BD] leading-relaxed mb-8 font-light">
+        <p className="text-sm text-[#C5C2BD] leading-relaxed font-light mb-8">
           {capability.summary}
         </p>
+      </div>
 
-        {/* Features Checklist */}
-        <div className="space-y-3 pt-6 border-t border-white/[0.08]">
-          {capability.features.map((feature, idx) => (
-            <div key={idx} className="flex items-center gap-3 text-xs font-mono-tech text-[#9C9890]">
-              <CheckCircle2 className="w-4 h-4 text-[#E2DFD8] shrink-0" />
-              <span>{feature}</span>
-            </div>
-          ))}
-        </div>
+      <div className="pt-6 border-t border-white/[0.08] flex items-center justify-between font-mono-tech text-xs text-[#E2DFD8] group-hover:text-white uppercase tracking-widest">
+        <span>LEARN MORE</span>
+        <ArrowRight className="w-4 h-4 text-[#E2DFD8] group-hover:translate-x-1.5 transition-transform" />
       </div>
     </motion.div>
   );
