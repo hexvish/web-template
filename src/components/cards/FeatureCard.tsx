@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Box, Cpu, Waves, Activity, ArrowRight, LucideIcon } from 'lucide-react';
+import { Sparkles, Compass, Eye, Layers, ArrowRight, LucideIcon } from 'lucide-react';
 import { CapabilityPlaceholder } from '@/data/placeholderData';
 
 interface FeatureCardProps {
@@ -9,15 +9,15 @@ interface FeatureCardProps {
   onSelect?: () => void;
 }
 
-const iconMap: Record<string, LucideIcon> = {
-  Box,
-  Cpu,
-  Waves,
-  Activity,
+const spatialIconMap: Record<number, LucideIcon> = {
+  0: Sparkles,
+  1: Compass,
+  2: Eye,
+  3: Layers,
 };
 
 export const FeatureCard: React.FC<FeatureCardProps> = ({ capability, index, onSelect }) => {
-  const IconComponent = iconMap[capability.iconName] || Cpu;
+  const IconComponent = spatialIconMap[index % 4] || Sparkles;
 
   return (
     <motion.div
@@ -29,8 +29,8 @@ export const FeatureCard: React.FC<FeatureCardProps> = ({ capability, index, onS
       className="group relative bg-[#0E0E12] border border-white/10 hover:border-white/30 transition-all duration-700 rounded-sm p-8 md:p-10 flex flex-col justify-between cursor-pointer"
     >
       <div>
-        {/* Large Visual Icon Header */}
-        <div className="w-14 h-14 rounded-sm bg-[#181820] border border-white/15 flex items-center justify-center text-[#E2DFD8] group-hover:bg-[#F7F6F4] group-hover:text-[#070709] transition-colors duration-500 mb-8">
+        {/* Abstract Spatial Icon */}
+        <div className="w-14 h-14 rounded-full bg-[#181820] border border-white/15 flex items-center justify-center text-[#E2DFD8] group-hover:bg-[#F7F6F4] group-hover:text-[#070709] transition-colors duration-500 mb-8">
           <IconComponent className="w-6 h-6" />
         </div>
 
@@ -43,8 +43,8 @@ export const FeatureCard: React.FC<FeatureCardProps> = ({ capability, index, onS
         </p>
       </div>
 
-      <div className="pt-6 border-t border-white/[0.08] flex items-center justify-between font-mono-tech text-xs text-[#E2DFD8] group-hover:text-white uppercase tracking-widest">
-        <span>LEARN MORE</span>
+      <div className="pt-6 border-t border-white/[0.08] flex items-center justify-between font-sans text-xs text-[#E2DFD8] group-hover:text-white uppercase tracking-wider font-medium">
+        <span>Discover More</span>
         <ArrowRight className="w-4 h-4 text-[#E2DFD8] group-hover:translate-x-1.5 transition-transform" />
       </div>
     </motion.div>

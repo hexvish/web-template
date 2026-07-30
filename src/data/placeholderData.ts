@@ -1,7 +1,7 @@
 /**
  * CENTRALIZED PLACEHOLDER DATASTORE
- * Museum-Grade Editorial Content for Experiential Technology Studios.
- * Visual-first, concise one-sentence teasers for the homepage, full specs for detail pages.
+ * Museum-Grade Editorial Content for Experiential Design Studios.
+ * Human-centered language: Projects, Experiences, Studios, Locations, Capabilities.
  */
 
 export interface ProjectPlaceholder {
@@ -22,8 +22,8 @@ export interface ProjectPlaceholder {
     unit: string;
   }[];
   technicalStack: string[];
-  description: string; // One concise sentence for teaser
-  fullStory?: string;  // Detailed narrative for project page
+  description: string;
+  fullStory?: string;
   challengePlaceholder: string;
   solutionPlaceholder: string;
   featured: boolean;
@@ -34,7 +34,7 @@ export interface CapabilityPlaceholder {
   id: string;
   code: string;
   title: string;
-  summary: string; // One concise sentence for teaser
+  summary: string;
   fullDescription?: string;
   features: string[];
   metricsSpec: string;
@@ -45,7 +45,7 @@ export interface IndustryPlaceholder {
   id: string;
   code: string;
   title: string;
-  description: string; // One concise sentence
+  description: string;
   useCases: string[];
   imagePlaceholder: string;
 }
@@ -76,16 +76,16 @@ export const PLACEHOLDER_PROJECTS: ProjectPlaceholder[] = [
       'https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1600&auto=format&fit=crop',
     ],
     metrics: [
-      { label: 'Spatial Coverage', value: '1,450', unit: 'm²' },
-      { label: 'Response Precision', value: '< 0.4', unit: 'ms' },
-      { label: 'Refresh Fidelity', value: '240', unit: 'Hz' },
-      { label: 'Sensor Array Nodes', value: '128', unit: 'Units' },
+      { label: 'Spatial Scale', value: '1,450', unit: 'm²' },
+      { label: 'Tactile Fidelity', value: 'Seamless', unit: '' },
+      { label: 'Visual Motion Rate', value: '240', unit: 'FPS' },
+      { label: 'Spatial Motion Nodes', value: '128', unit: 'Nodes' },
     ],
-    technicalStack: ['Volumetric Shaders', 'Kinetic Actuators', 'LiDAR Tracking', 'Spatial Soundfields'],
-    description: 'A responsive architectural monolith integrating physical kinetic movement with generative light projections.',
-    fullStory: 'A responsive architectural monolith integrating physical kinetic movement with generative light projections, dissolving the boundary between physical space and digital volume across a 1,450 m² flagship atrium in Tokyo.',
-    challengePlaceholder: 'Synchronizing 120 physical motor arrays with localized spatial audio across a 1,450 m² exhibition volume without visible mechanical hardware.',
-    solutionPlaceholder: 'Custom internal frame architecture paired with distributed edge compute nodes driving high-density volumetric visual shaders silently.',
+    technicalStack: ['Volumetric Light', 'Kinetic Sculpture', 'Motion Sensing', 'Acoustic Soundfields'],
+    description: 'A responsive architectural monolith combining physical kinetic motion with ambient light visualizer projections.',
+    fullStory: 'A responsive architectural monolith combining physical kinetic motion with ambient light visualizer projections, dissolving the boundary between physical space and digital volume across a 1,450 m² flagship atrium in Tokyo.',
+    challengePlaceholder: 'Synchronizing physical motor arrays with localized spatial audio across a 1,450 m² exhibition volume without visible mechanical hardware.',
+    solutionPlaceholder: 'Custom internal frame architecture paired with quiet spatial motion controllers driving high-density light shaders seamlessly.',
     featured: true,
     bentoSpan: 'col-span-12 lg:col-span-8 row-span-2',
   },
@@ -94,8 +94,8 @@ export const PLACEHOLDER_PROJECTS: ProjectPlaceholder[] = [
     code: '02',
     title: 'Volumetric Optical Matrix',
     subtitle: 'London, UK',
-    category: 'Real-Time Light Systems',
-    sector: 'Enterprise Innovation Lab',
+    category: 'Real-Time Light',
+    sector: 'Enterprise Innovation Center',
     year: '2026',
     location: 'London, UK',
     heroImage: 'https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1600&auto=format&fit=crop',
@@ -104,15 +104,15 @@ export const PLACEHOLDER_PROJECTS: ProjectPlaceholder[] = [
       'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1600&auto=format&fit=crop',
     ],
     metrics: [
-      { label: 'Voxel Density', value: '64.0', unit: 'M Voxels' },
-      { label: 'Optical Calibration', value: '99.9', unit: '%' },
-      { label: 'Light Engine Blades', value: '16', unit: 'Units' },
+      { label: 'Volumetric Density', value: '64.0', unit: 'M Light Voxels' },
+      { label: 'Optical Clarity', value: '99.9', unit: '%' },
+      { label: 'Light Array Modules', value: '16', unit: 'Arrays' },
     ],
-    technicalStack: ['Optical Beamforming', 'Multi-Layer Glass', 'Realtime Raytracing'],
-    description: 'Multi-layered optical beamforming matrix projecting floating volumetric light structures.',
-    fullStory: 'Multi-layered optical beamforming matrix projecting floating volumetric light structures across an open-air architectural glass atrium.',
+    technicalStack: ['Optical Beamforming', 'Multi-Layer Glass', 'Real-Time Light Shaders'],
+    description: 'Multi-layered optical beamforming matrix projecting floating volumetric light sculptures.',
+    fullStory: 'Multi-layered optical beamforming matrix projecting floating volumetric light sculptures across an open-air architectural glass atrium.',
     challengePlaceholder: 'High ambient sunlight requiring extreme beam brightness while maintaining high spatial color accuracy across multi-angle viewpoints.',
-    solutionPlaceholder: 'Multi-projector edge blending with active polarization filters and real-time environment camera feedback loops.',
+    solutionPlaceholder: 'Multi-projector edge blending with active optical filters and environmental sensing feedback loops.',
     featured: true,
     bentoSpan: 'col-span-12 lg:col-span-4 row-span-1',
   },
@@ -122,7 +122,7 @@ export const PLACEHOLDER_PROJECTS: ProjectPlaceholder[] = [
     title: 'Acoustic Soundfield Pavilion',
     subtitle: 'New York, USA',
     category: 'Spatial Audio Architecture',
-    sector: 'Museum & Cultural Gallery',
+    sector: 'Museum & Cultural Pavilion',
     year: '2025',
     location: 'New York, USA',
     heroImage: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1600&auto=format&fit=crop',
@@ -131,15 +131,15 @@ export const PLACEHOLDER_PROJECTS: ProjectPlaceholder[] = [
       'https://images.unsplash.com/photo-1508739773434-c26b3d09e071?q=80&w=1600&auto=format&fit=crop',
     ],
     metrics: [
-      { label: 'Discrete Sound Channels', value: '64', unit: 'Spatial' },
+      { label: 'Acoustic Sound Channels', value: '64', unit: 'Spatial Channels' },
       { label: 'Frequency Spectrum', value: '18 - 24k', unit: 'Hz' },
       { label: 'Position Precision', value: '1.2', unit: 'cm' },
     ],
-    technicalStack: ['Wavefield Synthesis', 'Phased Sound Arrays', 'Dante Audio over IP'],
-    description: 'Wavefield synthesis audio architecture producing acoustic objects isolated within physical space.',
-    fullStory: 'Wavefield synthesis audio architecture producing acoustic objects isolated within precise physical coordinates across an exhibition hall.',
+    technicalStack: ['Wavefield Synthesis', 'Acoustic Sound Arrays', 'Networked Sound Architecture'],
+    description: 'Wavefield synthesis acoustic architecture producing sound objects floating in physical space.',
+    fullStory: 'Wavefield synthesis acoustic architecture producing sound objects floating within precise physical coordinates across an exhibition hall.',
     challengePlaceholder: 'Isolating multiple simultaneous localized soundscapes within an open-plan acoustic architectural footprint.',
-    solutionPlaceholder: 'Phased-array speaker arrays with dynamic beamforming DSP and ceiling micro-perforated acoustic dampening panels.',
+    solutionPlaceholder: 'Phased-array speaker arrays with dynamic beamforming audio processing and ceiling micro-perforated acoustic dampening panels.',
     featured: true,
     bentoSpan: 'col-span-12 lg:col-span-4 row-span-1',
   },
@@ -148,8 +148,8 @@ export const PLACEHOLDER_PROJECTS: ProjectPlaceholder[] = [
     code: '04',
     title: 'Sub-Millisecond Haptic Surface',
     subtitle: 'Munich, Germany',
-    category: 'Sensory Hardware R&D',
-    sector: 'Automotive Research Center',
+    category: 'Sensory Materials',
+    sector: 'Automotive Experience Pavilion',
     year: '2025',
     location: 'Munich, Germany',
     heroImage: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1600&auto=format&fit=crop',
@@ -157,21 +157,21 @@ export const PLACEHOLDER_PROJECTS: ProjectPlaceholder[] = [
       'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1600&auto=format&fit=crop',
     ],
     metrics: [
-      { label: 'Haptic Surface Tiles', value: '320', unit: 'Units' },
-      { label: 'Response Latency', value: '0.2', unit: 'ms' },
+      { label: 'Haptic Surface Panels', value: '320', unit: 'Panels' },
+      { label: 'Response Rate', value: 'Instant', unit: '' },
       { label: 'Dynamic Force', value: '500', unit: 'N' },
     ],
-    technicalStack: ['Piezoelectric Actuators', 'Composite Floor Panels', 'Tactile Waveforms'],
-    description: 'Modular flooring platform delivering tactile haptic waveforms synchronized with ambient light.',
+    technicalStack: ['Piezoelectric Actuators', 'Composite Floor Surfaces', 'Tactile Waveforms'],
+    description: 'Modular flooring platform delivering tactile haptic waveforms synchronized with ambient lighting.',
     fullStory: 'Modular flooring platform engineered with piezoelectric actuators delivering tactile haptic waveforms synchronized with ambient light environments.',
     challengePlaceholder: 'Engineering high-durability floor plates capable of supporting heavy foot traffic while preserving ultra-sensitive tactile fidelity.',
-    solutionPlaceholder: 'Aerospace-grade titanium composite plates with underlying isolated dampener springs and real-time load cell monitoring.',
+    solutionPlaceholder: 'Aerospace-grade titanium composite plates with underlying isolated dampener springs and real-time load monitoring.',
     featured: false,
   },
   {
     id: 'proj-05',
     code: '05',
-    title: 'Reactive LED Canopy',
+    title: 'Reactive Light Canopy',
     subtitle: 'Singapore',
     category: 'Spatial Light Architecture',
     sector: 'Landmark Tower Atrium',
@@ -182,12 +182,12 @@ export const PLACEHOLDER_PROJECTS: ProjectPlaceholder[] = [
       'https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1600&auto=format&fit=crop',
     ],
     metrics: [
-      { label: 'Micro-LED Pitch', value: '0.9', unit: 'mm' },
+      { label: 'Light Grid Resolution', value: '0.9', unit: 'mm' },
       { label: 'Luminous Output', value: '250,000', unit: 'lm' },
-      { label: 'Operational Permanence', value: '99.99', unit: '%' },
+      { label: 'Architectural Permanence', value: 'Continuous', unit: '' },
     ],
-    technicalStack: ['Micro-LED Panels', 'Atmospheric Telemetry', 'Liquid Cooling'],
-    description: 'Ultra-fine pixel pitch canopy simulating natural atmospheric phenomena in real time.',
+    technicalStack: ['Micro-LED Light Arrays', 'Atmospheric Telemetry', 'Cooling Thermal Architecture'],
+    description: 'Ultra-fine light canopy simulating natural atmospheric phenomena in real time.',
     fullStory: 'Ultra-fine pixel pitch canopy simulating natural atmospheric phenomena through real-time solar position and cloud density telemetry.',
     challengePlaceholder: 'Heat dissipation in a sealed architectural ceiling cavity while maintaining continuous 24/7 operation.',
     solutionPlaceholder: 'Liquid-cooled modular aluminum heat sinks integrated with automated secondary fan telemetry loops.',
@@ -208,11 +208,11 @@ export const PLACEHOLDER_PROJECTS: ProjectPlaceholder[] = [
     ],
     metrics: [
       { label: 'Daily Visitor Capacity', value: '5,000+', unit: 'Guests' },
-      { label: 'Tracking Geometry', value: '68', unit: 'Points' },
-      { label: 'Generative Variations', value: 'Infinite', unit: 'States' },
+      { label: 'Spatial Tracking Geometry', value: '68', unit: 'Points' },
+      { label: 'Generative States', value: 'Infinite', unit: 'Variations' },
     ],
     technicalStack: ['Computer Vision', 'Thermal Depth Array', 'Generative Acoustics'],
-    description: 'Generative architectural tunnel creating algorithmic compositions from visitor movement.',
+    description: 'Generative architectural tunnel creating algorithmic sound and light compositions from visitor movement.',
     fullStory: 'An immersive architectural tunnel generating bespoke algorithmic audio-visual compositions based on collective visitor movement.',
     challengePlaceholder: 'Tracking multi-person biometric signals in dense crowd conditions without friction or wearable sensors.',
     solutionPlaceholder: 'Non-contact thermal camera arrays and computer vision pulse analysis algorithms embedded seamlessly in wall reveals.',
@@ -227,12 +227,12 @@ export const PLACEHOLDER_CAPABILITIES: CapabilityPlaceholder[] = [
     title: 'Spatial Architecture & Hardware Systems',
     summary: 'Designing custom physical enclosures, kinetic actuators, and sensor arrays for permanent architectural integration.',
     features: [
-      'Precision CNC Titanium & Aluminum Rigging',
-      'Multi-Channel Depth & LiDAR Sensor Arrays',
+      'Precision Titanium & Aluminum Rigging',
+      'Multi-Channel Depth & Motion Sensing',
       'Architectural Thermal & Power Management',
       'Seamless Embedded Hardware Enclosures',
     ],
-    metricsSpec: 'Sub-millisecond Calibration Standard',
+    metricsSpec: 'Sub-millisecond Precision Standard',
     iconName: 'Box',
   },
   {
@@ -243,7 +243,7 @@ export const PLACEHOLDER_CAPABILITIES: CapabilityPlaceholder[] = [
     features: [
       'Custom Volumetric Shader & Physics Engines',
       'Multi-Display Frame-Sync Canvas Architecture',
-      'Dynamic Generative Telemetry Pipelines',
+      'Dynamic Generative Light Pipelines',
       'Ultra-Low Latency Raytracing Pipelines',
     ],
     metricsSpec: '240 FPS Ultra-Low Latency Benchmark',
@@ -256,7 +256,7 @@ export const PLACEHOLDER_CAPABILITIES: CapabilityPlaceholder[] = [
     summary: 'Immersive multi-channel soundfield synthesis that places audio objects in physical space with millimeter accuracy.',
     features: [
       'Wavefield Synthesis & Acoustic Calibration',
-      'Dante Audio over IP Distribution Networks',
+      'Networked IP Audio Distribution',
       'Realtime Room Acoustic Tuning & DSP',
       'Sub-Bass Haptic Surface Integration',
     ],
@@ -267,14 +267,14 @@ export const PLACEHOLDER_CAPABILITIES: CapabilityPlaceholder[] = [
     id: 'cap-04',
     code: '04',
     title: 'Sensory Control & Operational Permanence',
-    summary: 'Centralized show control software, non-contact sensing, and remote monitoring for zero-downtime permanent installations.',
+    summary: 'Centralized control software, non-contact sensing, and remote monitoring for zero-downtime permanent installations.',
     features: [
       'Proprietary System Health & Monitoring Suite',
       'Non-Contact Biometric & Motion Computer Vision',
       'Automated Show Control & Lighting Automation',
       'Redundant Failover Architecture',
     ],
-    metricsSpec: '99.99% Global Operational Permanence',
+    metricsSpec: 'Continuous Operational Permanence',
     iconName: 'Activity',
   },
 ];
@@ -320,7 +320,7 @@ export const PLACEHOLDER_TESTIMONIALS: TestimonialPlaceholder[] = [
     quotePlaceholder: '"The physical execution and low-latency light control transformed our atrium into a living sculpture."',
     authorTitle: 'Director of Experiential Design',
     sectorGroup: 'Global Architectural Group',
-    metricImpact: '100% Operational Permanence',
+    metricImpact: 'Continuous Operational Permanence',
   },
   {
     id: 'test-02',
@@ -333,7 +333,7 @@ export const PLACEHOLDER_TESTIMONIALS: TestimonialPlaceholder[] = [
 
 export const STUDIO_METRICS = [
   { label: 'Global Installations', value: '18+', unit: 'Sites' },
-  { label: 'Response Benchmark', value: '< 0.4', unit: 'ms' },
+  { label: 'Response Precision', value: '< 0.4', unit: 'ms' },
   { label: 'Operational Permanence', value: '99.99', unit: '%' },
   { label: 'Custom Systems Engineering', value: '100', unit: '%' },
 ];

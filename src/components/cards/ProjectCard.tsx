@@ -19,15 +19,14 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   const cardRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
 
-  // Motion values for subtle 3D tilt
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
   const mouseXSpring = useSpring(x, { stiffness: 220, damping: 25 });
   const mouseYSpring = useSpring(y, { stiffness: 220, damping: 25 });
 
-  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ['5deg', '-5deg']);
-  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ['-5deg', '5deg']);
+  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ['4deg', '-4deg']);
+  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ['-4deg', '4deg']);
 
   const [spotlightPos, setSpotlightPos] = useState({ x: 50, y: 50 });
 
@@ -80,7 +79,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
       onClick={() => onSelect?.(project)}
       className="group relative flex flex-col bg-[#0E0E12] border border-white/10 hover:border-white/30 transition-all duration-700 rounded-sm overflow-hidden cursor-pointer shadow-[0_30px_70px_rgba(0,0,0,0.7)]"
     >
-      {/* Museum Gallery Spotlight Reflection */}
+      {/* Soft Light Reflection */}
       <div
         className="absolute inset-0 z-20 pointer-events-none transition-opacity duration-500 opacity-0 group-hover:opacity-100"
         style={{
@@ -93,7 +92,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         <motion.img
           src={project.heroImage}
           alt={project.title}
-          animate={{ scale: isHovered ? 1.06 : 1.01 }}
+          animate={{ scale: isHovered ? 1.05 : 1.01 }}
           transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
           className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-700 filter brightness-95 contrast-105"
         />
@@ -103,7 +102,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
 
         {/* Category Tag */}
         <div className="absolute top-6 left-6 z-10">
-          <span className="font-mono-tech text-[10px] tracking-widest text-[#E2DFD8] uppercase bg-[#070709]/80 backdrop-blur-md px-3.5 py-1.5 border border-white/10 rounded-sm">
+          <span className="font-sans text-[11px] tracking-wider text-[#E2DFD8] uppercase bg-[#070709]/80 backdrop-blur-md px-3.5 py-1.5 border border-white/10 rounded-full font-medium">
             {project.category}
           </span>
         </div>
@@ -113,10 +112,10 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           <ArrowUpRight className="w-4 h-4 text-white group-hover:text-[#070709] transition-colors" />
         </div>
 
-        {/* Primary Metric Badge */}
+        {/* Primary Metric Badge (Hover Reveal Only) */}
         {showMetrics && project.metrics[0] && (
-          <div className="absolute bottom-6 right-6 z-10 hidden sm:flex items-center gap-2 bg-[#070709]/80 backdrop-blur-md px-3.5 py-1.5 border border-white/10 rounded-sm">
-            <span className="font-mono-tech text-xs text-white">
+          <div className="absolute bottom-6 right-6 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 hidden sm:flex items-center gap-2 bg-[#070709]/85 backdrop-blur-md px-3.5 py-1.5 border border-white/10 rounded-full">
+            <span className="font-sans text-xs text-white">
               {project.metrics[0].label}: <strong className="text-[#E2DFD8]">{project.metrics[0].value} {project.metrics[0].unit}</strong>
             </span>
           </div>
@@ -126,7 +125,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
       {/* Content Section: Architectural Placard */}
       <div className="p-8 flex flex-col justify-between bg-[#0E0E12] border-t border-white/[0.06] relative z-10">
         <div>
-          <div className="flex items-center gap-2 font-mono-tech text-[11px] text-[#C5C2BD] mb-2 uppercase tracking-widest">
+          <div className="flex items-center gap-2 font-sans text-xs text-[#C5C2BD] mb-2 font-medium">
             <span>{project.subtitle}</span>
           </div>
 
@@ -139,16 +138,10 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           </p>
         </div>
 
-        {/* Minimal Stack Tags */}
-        <div className="mt-6 pt-4 border-t border-white/[0.06] flex flex-wrap gap-2">
-          {project.technicalStack.slice(0, 3).map((tech, idx) => (
-            <span
-              key={idx}
-              className="font-mono-tech text-[10px] text-[#7E7C77] bg-white/[0.03] px-2.5 py-1 border border-white/[0.08] rounded-sm uppercase tracking-wider"
-            >
-              {tech}
-            </span>
-          ))}
+        {/* Explore CTA */}
+        <div className="mt-6 pt-4 border-t border-white/[0.06] flex items-center justify-between font-sans text-xs text-[#E2DFD8] group-hover:text-white uppercase tracking-wider font-medium">
+          <span>Explore Project</span>
+          <ArrowUpRight className="w-4 h-4 text-[#E2DFD8] group-hover:translate-x-1 transition-transform" />
         </div>
       </div>
     </motion.div>

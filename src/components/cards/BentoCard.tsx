@@ -37,18 +37,18 @@ export const BentoCard: React.FC<BentoCardProps> = ({
           className="w-full h-full object-cover opacity-65 group-hover:opacity-85 transition-opacity duration-700 filter brightness-90 contrast-110"
         />
 
-        {/* Ambient Dark Vignette & Radial Glow */}
+        {/* Ambient Dark Vignette */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#0E0E12] via-[#0E0E12]/60 to-black/30" />
         <div className="absolute inset-0 bg-radial-vignette pointer-events-none" />
       </div>
 
-      {/* Top Header Placard Badges */}
+      {/* Top Header Badges */}
       <div className="relative z-10 p-8 sm:p-10 flex items-start justify-between gap-4">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="font-mono-tech text-xs font-semibold tracking-widest text-[#F7F6F4] bg-[#070709]/80 backdrop-blur-md px-4 py-1.5 border border-white/15 rounded-sm uppercase">
+          <span className="font-sans text-xs font-medium tracking-wide text-[#F7F6F4] bg-[#070709]/80 backdrop-blur-md px-4 py-1.5 border border-white/15 rounded-full uppercase">
             {project.category}
           </span>
-          <span className="font-mono-tech text-xs text-[#C5C2BD] bg-[#070709]/80 backdrop-blur-md px-3.5 py-1.5 border border-white/10 rounded-sm">
+          <span className="font-sans text-xs text-[#C5C2BD] bg-[#070709]/80 backdrop-blur-md px-3.5 py-1.5 border border-white/10 rounded-full">
             {project.location}
           </span>
         </div>
@@ -60,7 +60,7 @@ export const BentoCard: React.FC<BentoCardProps> = ({
 
       {/* Bottom Content & Gallery Placard Metrics */}
       <div className="relative z-10 p-8 sm:p-12 lg:p-14 mt-auto">
-        <div className="font-mono-tech text-xs text-[#E2DFD8] mb-3 uppercase tracking-widest">
+        <div className="font-sans text-xs text-[#E2DFD8] mb-3 font-medium">
           {project.subtitle}
         </div>
 
@@ -72,14 +72,14 @@ export const BentoCard: React.FC<BentoCardProps> = ({
           {project.description}
         </p>
 
-        {/* Spatial Engineering Placard Strip */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-6 border-t border-white/15 bg-[#070709]/80 backdrop-blur-xl p-6 rounded-sm">
+        {/* Hover Reveal Metric Strip */}
+        <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-500 grid grid-cols-2 sm:grid-cols-4 gap-6 pt-6 border-t border-white/15 bg-[#070709]/80 backdrop-blur-xl p-6 rounded-sm">
           {project.metrics.map((metric, idx) => (
             <div key={idx} className="flex flex-col">
-              <span className="font-mono-tech text-[11px] text-[#7E7C77] uppercase tracking-widest">
+              <span className="font-sans text-[11px] text-[#7E7C77] uppercase tracking-wider font-medium">
                 {metric.label}
               </span>
-              <span className="font-mono-tech text-base sm:text-xl font-bold text-[#F7F6F4] mt-1">
+              <span className="font-sans text-base sm:text-lg font-bold text-[#F7F6F4] mt-1">
                 {metric.value} <span className="text-xs font-normal text-[#E2DFD8]">{metric.unit}</span>
               </span>
             </div>

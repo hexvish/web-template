@@ -14,8 +14,8 @@ export const Tag: React.FC<TagProps> = ({
   size = 'md',
 }) => {
   const sizeStyles = {
-    sm: 'px-2 py-0.5 text-[10px]',
-    md: 'px-3 py-1 text-xs',
+    sm: 'px-2.5 py-0.5 text-[11px]',
+    md: 'px-3.5 py-1 text-xs',
   };
 
   const variantStyles = {
@@ -27,7 +27,7 @@ export const Tag: React.FC<TagProps> = ({
 
   return (
     <span
-      className={`inline-flex items-center font-mono-tech uppercase tracking-widest rounded-sm select-none ${sizeStyles[size]} ${variantStyles[variant]} ${className}`}
+      className={`inline-flex items-center font-sans tracking-wide rounded-full select-none ${sizeStyles[size]} ${variantStyles[variant]} ${className}`}
     >
       {children}
     </span>

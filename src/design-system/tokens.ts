@@ -1,21 +1,21 @@
 /**
- * SPATIAL EXHIBITION DESIGN SYSTEM TOKENS
- * Museum-Grade Architectural Design Tokens & Exhibition Lighting Architecture
+ * SPATIAL DESIGN STUDIO DESIGN SYSTEM TOKENS
+ * Warm Alabaster, Soft Champagne, Bronze, and Natural Stone Palette.
  */
 
 export const DESIGN_TOKENS = {
   colors: {
-    obsidian: '#070709', // Deep Ambient Gallery Wall Black
-    deepSlate: '#0E0E12', // Surface Level 1 / Dark Titanium
-    mutedTitanium: '#181820', // Surface Level 2 / Subtle Surface
+    obsidian: '#070709', // Deep Ambient Dark Space
+    deepSlate: '#0E0E12', // Surface Level 1 / Charcoal Stone
+    mutedTitanium: '#181820', // Surface Level 2 / Warm Dark Surface
     coldSteel: '#262632', // Divider & Boundary Lines
     metallicSubtle: '#3A3A4A', // Secondary Line Accents
-    textPrimary: '#F7F6F4', // High-contrast Warm Alabaster White
-    textSecondary: '#C5C2BD', // Muted Gallery Silver
-    textTertiary: '#7E7C77', // Deep Warm Shadow Text
-    accentLight: '#E2DFD8', // Soft Pearl Light Accent
-    accentGold: '#D4C5A9', // Warm Champagne Lighting Accent
-    glowPearl: 'rgba(226, 223, 216, 0.08)',
+    textPrimary: '#F7F6F4', // Warm Alabaster White
+    textSecondary: '#C5C2BD', // Soft Silver
+    textTertiary: '#7E7C77', // Muted Shadow Text
+    accentPearl: '#E2DFD8', // Natural Stone Pearl Accent
+    accentChampagne: '#D4C5A9', // Soft Champagne Accent
+    accentBronze: '#C5A880', // Warm Bronze Highlight
   },
   typography: {
     fonts: {
@@ -43,8 +43,8 @@ export const DESIGN_TOKENS = {
   },
   borderRadius: {
     none: 'rounded-none',
-    subtle: 'rounded-sm', // 2px
-    base: 'rounded', // 4px
+    subtle: 'rounded-sm',
+    base: 'rounded',
     full: 'rounded-full',
   },
   borders: {
@@ -56,7 +56,6 @@ export const DESIGN_TOKENS = {
     level0: 'shadow-none',
     level1: 'shadow-[0_15px_40px_rgba(0,0,0,0.8)]',
     level2: 'shadow-[0_30px_70px_rgba(0,0,0,0.9)]',
-    glowPearl: 'shadow-[0_0_40px_rgba(247,246,244,0.08)]',
   },
   motion: {
     transitionFast: { duration: 0.3, ease: [0.16, 1, 0.3, 1] },

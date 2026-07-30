@@ -16,15 +16,15 @@ export const CTASection: React.FC<CTASectionProps> = ({ onInquire }) => {
       <div className="relative z-10 max-w-[1480px] mx-auto px-6 sm:px-10 lg:px-16">
         <div className="bg-[#0E0E12] border border-white/10 hover:border-white/30 transition-colors duration-700 rounded-sm p-10 sm:p-16 lg:p-24 shadow-[0_35px_90px_rgba(0,0,0,0.9)]">
           <div className="max-w-5xl mx-auto text-center flex flex-col items-center">
-            {/* Tech Index Tag */}
+            {/* Tag */}
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="inline-flex items-center gap-3 font-mono-tech text-xs uppercase tracking-widest text-[#E2DFD8] bg-[#070709] border border-white/15 px-5 py-2 rounded-full mb-8"
+              className="inline-flex items-center gap-3 font-sans text-xs uppercase tracking-widest text-[#E2DFD8] bg-[#070709] border border-white/15 px-5 py-2 rounded-full mb-8 font-medium"
             >
               <span className="w-2 h-2 rounded-full bg-[#E2DFD8] animate-pulse" />
-              <span>PROJECT INITIATION</span>
+              <span>Let&apos;s Build Something Together</span>
             </motion.div>
 
             {/* Main Headline */}
@@ -61,7 +61,7 @@ export const CTASection: React.FC<CTASectionProps> = ({ onInquire }) => {
                 icon={ArrowUpRight}
                 onClick={onInquire}
               >
-                [ INITIATE DISCUSSIONS ]
+                Start a Conversation
               </Button>
             </motion.div>
           </div>
