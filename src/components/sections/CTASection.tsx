@@ -33,7 +33,7 @@ export const CTASection: React.FC<CTASectionProps> = ({ onInquire }) => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
-              className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[0.96] mb-8"
+              className="font-sans text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[0.96] mb-8"
             >
               ENGINEERING EXTRAORDINARY PHYSICAL EXPERIENCES.
             </motion.h2>
@@ -56,7 +56,7 @@ export const CTASection: React.FC<CTASectionProps> = ({ onInquire }) => {
               transition={{ duration: 0.8, delay: 0.2 }}
             >
               <Button
-                variant="accent"
+                variant="primary"
                 size="lg"
                 icon={ArrowUpRight}
                 onClick={onInquire}

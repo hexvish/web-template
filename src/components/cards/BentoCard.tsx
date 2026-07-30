@@ -58,13 +58,13 @@ export const BentoCard: React.FC<BentoCardProps> = ({
         </div>
       </div>
 
-      {/* Bottom Content & Gallery Placard Metrics */}
+      {/* Bottom Content & Placard Metrics */}
       <div className="relative z-10 p-8 sm:p-12 lg:p-14 mt-auto">
         <div className="font-sans text-xs text-[#E2DFD8] mb-3 font-medium">
           {project.subtitle}
         </div>
 
-        <h3 className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold text-white mb-4 leading-[0.96]">
+        <h3 className="font-sans text-3xl sm:text-5xl lg:text-6xl font-bold text-white mb-4 leading-[0.96]">
           {project.title}
         </h3>
 

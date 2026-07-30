@@ -1,7 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Sparkles, Compass, Eye, Layers, ArrowRight, LucideIcon } from 'lucide-react';
+import { Sparkles, Compass, Eye, Layers, LucideIcon } from 'lucide-react';
 import { CapabilityPlaceholder } from '@/data/placeholderData';
+import { Button } from '../common/Button';
 
 interface FeatureCardProps {
   capability: CapabilityPlaceholder;
@@ -34,7 +35,7 @@ export const FeatureCard: React.FC<FeatureCardProps> = ({ capability, index, onS
           <IconComponent className="w-6 h-6" />
         </div>
 
-        <h3 className="font-display text-2xl font-bold text-white mb-3 group-hover:text-[#E2DFD8] transition-colors leading-tight">
+        <h3 className="font-sans text-2xl font-bold text-white mb-3 group-hover:text-[#E2DFD8] transition-colors leading-tight">
           {capability.title}
         </h3>
 
@@ -43,9 +44,8 @@ export const FeatureCard: React.FC<FeatureCardProps> = ({ capability, index, onS
         </p>
       </div>
 
-      <div className="pt-6 border-t border-white/[0.08] flex items-center justify-between font-sans text-xs text-[#E2DFD8] group-hover:text-white uppercase tracking-wider font-medium">
-        <span>Discover More</span>
-        <ArrowRight className="w-4 h-4 text-[#E2DFD8] group-hover:translate-x-1.5 transition-transform" />
+      <div className="pt-6 border-t border-white/[0.08] flex items-center justify-between">
+        <Button variant="textLink">Discover More</Button>
       </div>
     </motion.div>
   );

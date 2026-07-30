@@ -47,17 +47,17 @@ export const Navbar: React.FC<NavbarProps> = ({
         }`}
       >
         <div className="max-w-[1480px] mx-auto px-6 sm:px-10 lg:px-16 flex items-center justify-between">
-          {/* Studio Brand Header */}
+          {/* Studio Brand */}
           <button
             onClick={() => handleNavClick('home')}
             className="flex items-center gap-3 group focus:outline-none"
           >
             <div className="w-2.5 h-2.5 rounded-full bg-[#E2DFD8] group-hover:scale-125 transition-transform" />
             <div className="flex flex-col text-left">
-              <span className="font-display text-lg font-bold tracking-tight text-white group-hover:text-[#E2DFD8] transition-colors">
+              <span className="font-sans text-lg font-bold tracking-tight text-white group-hover:text-[#E2DFD8] transition-colors">
                 EXPERIENTIAL STUDIO
               </span>
-              <span className="font-mono-tech text-[9px] tracking-widest text-[#7E7C77] uppercase">
+              <span className="font-sans text-[10px] tracking-widest text-[#7E7C77] uppercase font-medium">
                 SPATIAL ARCHITECTURE & LIGHT
               </span>
             </div>
@@ -71,7 +71,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <button
                   key={item.id}
                   onClick={() => handleNavClick(item.id)}
-                  className={`relative font-mono-tech text-xs uppercase tracking-widest px-5 py-2 rounded-full transition-all duration-500 ${
+                  className={`relative font-sans text-xs uppercase tracking-widest px-5 py-2 rounded-full transition-all duration-500 font-medium ${
                     isActive ? 'text-[#070709] font-bold' : 'text-[#C5C2BD] hover:text-white'
                   }`}
                 >
@@ -88,23 +88,23 @@ export const Navbar: React.FC<NavbarProps> = ({
             })}
           </nav>
 
-          {/* Desktop Direct Action Button */}
+          {/* Desktop Action */}
           <div className="hidden lg:flex items-center gap-4">
             <Button
-              variant="accent"
+              variant="primary"
               size="sm"
               icon={ArrowUpRight}
               onClick={() => handleNavClick('contact')}
             >
-              [ INQUIRE ]
+              Start a Project
             </Button>
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Button */}
           <div className="flex lg:hidden items-center">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-3 text-white bg-[#0E0E12] border border-white/15 rounded-sm hover:border-white transition-colors"
+              className="p-3 text-white bg-[#0E0E12] border border-white/15 rounded-full hover:border-white transition-colors"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -112,7 +112,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </header>
 
-      {/* Touch-First Mobile Menu Overlay */}
+      {/* Mobile Drawer Overlay */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
@@ -123,8 +123,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="fixed inset-0 z-30 bg-[#070709] pt-32 px-8 pb-12 flex flex-col justify-between overflow-y-auto lg:hidden"
           >
             <div className="space-y-8">
-              <div className="font-mono-tech text-xs text-[#E2DFD8] pb-3 border-b border-white/10 uppercase tracking-widest">
-                EXHIBITION MATRIX
+              <div className="font-sans text-xs text-[#E2DFD8] pb-3 border-b border-white/10 uppercase tracking-widest font-medium">
+                DIRECTORY
               </div>
 
               <div className="flex flex-col gap-4">
@@ -140,10 +140,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                           : 'bg-[#0E0E12] border-white/10 text-[#C5C2BD]'
                       }`}
                     >
-                      <span className="font-display text-2xl font-bold">
+                      <span className="font-sans text-2xl font-bold">
                         {item.label}
                       </span>
-                      <span className="font-mono-tech text-xs opacity-50">
+                      <span className="font-sans text-xs opacity-50">
                         0{index + 1}
                       </span>
                     </button>
@@ -154,13 +154,13 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             <div className="mt-10 pt-6 border-t border-white/10 space-y-4">
               <Button
-                variant="accent"
+                variant="primary"
                 size="lg"
                 className="w-full justify-center"
                 icon={ArrowUpRight}
                 onClick={() => handleNavClick('contact')}
               >
-                [ START INQUIRY ]
+                Start a Project
               </Button>
             </div>
           </motion.div>

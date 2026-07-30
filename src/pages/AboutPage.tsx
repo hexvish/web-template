@@ -20,7 +20,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
         {/* Manifesto Block */}
         <div className="bg-[#0E0E12] border border-white/10 p-8 sm:p-14 lg:p-20 rounded-sm mb-24 shadow-[0_35px_90px_rgba(0,0,0,0.85)]">
           <div className="max-w-4xl space-y-10">
-            <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight">
+            <h2 className="font-sans text-3xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight">
               &quot;Technology must not look like screens stuck on a wall. It must be integrated into the physical bones of the architecture.&quot;
             </h2>
 
@@ -55,7 +55,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
             <div className="bg-[#0E0E12] border border-white/10 p-10 rounded-sm space-y-5">
               <Sparkles className="w-8 h-8 text-[#E2DFD8]" />
-              <h3 className="font-display text-2xl font-bold text-white">
+              <h3 className="font-sans text-2xl font-bold text-white">
                 Physical Craft Lab
               </h3>
               <p className="text-sm text-[#C5C2BD] leading-relaxed font-light">
@@ -65,7 +65,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
 
             <div className="bg-[#0E0E12] border border-white/10 p-10 rounded-sm space-y-5">
               <Globe className="w-8 h-8 text-[#E2DFD8]" />
-              <h3 className="font-display text-2xl font-bold text-white">
+              <h3 className="font-sans text-2xl font-bold text-white">
                 Optical Light Chamber
               </h3>
               <p className="text-sm text-[#C5C2BD] leading-relaxed font-light">
@@ -75,7 +75,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
 
             <div className="bg-[#0E0E12] border border-white/10 p-10 rounded-sm space-y-5">
               <ShieldCheck className="w-8 h-8 text-[#E2DFD8]" />
-              <h3 className="font-display text-2xl font-bold text-white">
+              <h3 className="font-sans text-2xl font-bold text-white">
                 Operational Care
               </h3>
               <p className="text-sm text-[#C5C2BD] leading-relaxed font-light">
@@ -89,13 +89,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
         <div className="bg-[#0E0E12] border border-white/10 p-10 rounded-sm flex flex-col sm:flex-row items-center justify-between gap-8">
           <div>
             <div className="font-sans text-xs text-[#E2DFD8] uppercase tracking-widest font-medium">GLOBAL COLLABORATIONS</div>
-            <div className="font-display text-2xl font-bold text-white mt-1">
+            <div className="font-sans text-2xl font-bold text-white mt-1">
               Ready to discuss an architectural installation?
             </div>
           </div>
 
           <Button
-            variant="accent"
+            variant="primary"
             size="md"
             onClick={() => onNavigate('contact')}
           >

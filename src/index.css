@@ -9,20 +9,18 @@
     --color-metallic-subtle: #3A3A4A;
     --color-muted-silver: #C5C2BD;
     --color-accent-pearl: #E2DFD8;
-    --color-accent-gold: #D4C5A9;
-    --font-display: 'Syne', sans-serif;
-    --font-mono: 'Space Grotesk', monospace;
-    --font-sans: 'Inter', sans-serif;
+    --color-accent-champagne: #D4C5A9;
+    --font-primary: 'Inter', sans-serif;
   }
 
   body {
     background-color: var(--color-obsidian);
     color: #F7F6F4;
-    font-family: var(--font-sans);
+    font-family: var(--font-primary);
     overflow-x: hidden;
   }
 
-  /* Custom ultra-thin museum scrollbar */
+  /* Custom thin scrollbar */
   ::-webkit-scrollbar {
     width: 4px;
     height: 4px;
@@ -39,14 +37,11 @@
   }
 }
 
-/* Custom Design System Utility Classes */
-.font-display {
-  font-family: var(--font-display);
-}
-
-.font-mono-tech {
-  font-family: var(--font-mono);
-  letter-spacing: -0.01em;
+/* Single Unified Font Family Utilities */
+.font-display,
+.font-mono-tech,
+.font-sans {
+  font-family: var(--font-primary);
 }
 
 .bg-obsidian {

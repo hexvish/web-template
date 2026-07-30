@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { ProjectPlaceholder } from '@/data/placeholderData';
+import { Button } from '../common/Button';
 
 interface ProjectCardProps {
   project: ProjectPlaceholder;
@@ -123,13 +124,13 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
       </div>
 
       {/* Content Section: Architectural Placard */}
-      <div className="p-8 flex flex-col justify-between bg-[#0E0E12] border-t border-white/[0.06] relative z-10">
+      <div className="p-8 md:p-10 flex flex-col justify-between bg-[#0E0E12] border-t border-white/[0.06] relative z-10">
         <div>
           <div className="flex items-center gap-2 font-sans text-xs text-[#C5C2BD] mb-2 font-medium">
             <span>{project.subtitle}</span>
           </div>
 
-          <h3 className="font-display text-2xl md:text-3xl font-bold text-white group-hover:text-[#E2DFD8] transition-colors duration-300 leading-tight">
+          <h3 className="font-sans text-2xl md:text-3xl font-semibold text-white group-hover:text-[#E2DFD8] transition-colors duration-300 leading-tight">
             {project.title}
           </h3>
 
@@ -138,10 +139,9 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           </p>
         </div>
 
-        {/* Explore CTA */}
-        <div className="mt-6 pt-4 border-t border-white/[0.06] flex items-center justify-between font-sans text-xs text-[#E2DFD8] group-hover:text-white uppercase tracking-wider font-medium">
-          <span>Explore Project</span>
-          <ArrowUpRight className="w-4 h-4 text-[#E2DFD8] group-hover:translate-x-1 transition-transform" />
+        {/* Explore CTA via Standardized Button Variant 3 (textLink) */}
+        <div className="mt-6 pt-5 border-t border-white/[0.06] flex items-center justify-between">
+          <Button variant="textLink">Explore Project</Button>
         </div>
       </div>
     </motion.div>

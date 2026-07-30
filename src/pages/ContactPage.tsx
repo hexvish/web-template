@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, CheckCircle2, Globe, Shield, ArrowUpRight } from 'lucide-react';
+import { CheckCircle2, Globe, Shield, ArrowUpRight } from 'lucide-react';
 import { SectionTitle } from '@/components/common/SectionTitle';
 import { Button } from '@/components/common/Button';
 
@@ -41,7 +41,7 @@ export const ContactPage: React.FC = () => {
                 <div className="w-16 h-16 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-[#E2DFD8] mx-auto">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
-                <h3 className="font-display text-3xl font-bold text-white">
+                <h3 className="font-sans text-3xl font-bold text-white">
                   Message Received
                 </h3>
                 <p className="font-sans text-sm text-[#C5C2BD] max-w-md mx-auto leading-relaxed">
@@ -139,7 +139,7 @@ export const ContactPage: React.FC = () => {
                 </div>
 
                 <Button
-                  variant="accent"
+                  variant="primary"
                   size="lg"
                   icon={ArrowUpRight}
                   className="w-full justify-center"

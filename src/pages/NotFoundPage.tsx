@@ -14,7 +14,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ onNavigate }) => {
           PAGE NOT FOUND
         </div>
 
-        <h1 className="font-display text-4xl sm:text-5xl font-bold text-white mb-4">
+        <h1 className="font-sans text-4xl sm:text-5xl font-bold text-white mb-4">
           Unresolved Route
         </h1>
 
@@ -23,7 +23,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ onNavigate }) => {
         </p>
 
         <Button
-          variant="accent"
+          variant="primary"
           size="md"
           icon={ArrowLeft}
           iconPosition="left"

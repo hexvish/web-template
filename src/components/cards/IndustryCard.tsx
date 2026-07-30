@@ -26,10 +26,10 @@ export const IndustryCard: React.FC<IndustryCardProps> = ({ industry, index }) =
         <div className="absolute inset-0 bg-gradient-to-t from-[#0E0E12] via-transparent to-transparent" />
       </div>
 
-      {/* Body Content: Title & One Sentence */}
-      <div className="p-8 flex flex-col flex-grow justify-between">
+      {/* Body Content */}
+      <div className="p-8 md:p-10 flex flex-col flex-grow justify-between">
         <div>
-          <h3 className="font-display text-2xl font-bold text-white mb-3 group-hover:text-[#E2DFD8] transition-colors">
+          <h3 className="font-sans text-2xl font-bold text-white mb-3 group-hover:text-[#E2DFD8] transition-colors">
             {industry.title}
           </h3>
 

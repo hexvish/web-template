@@ -1,37 +1,34 @@
 /**
  * SPATIAL DESIGN STUDIO DESIGN SYSTEM TOKENS
- * Warm Alabaster, Soft Champagne, Bronze, and Natural Stone Palette.
+ * Single Source of Truth: Unified Font Family (Inter), 3 Button Variants, Single Spacing Scale.
  */
 
 export const DESIGN_TOKENS = {
   colors: {
     obsidian: '#070709', // Deep Ambient Dark Space
-    deepSlate: '#0E0E12', // Surface Level 1 / Charcoal Stone
+    deepSlate: '#0E0E12', // Surface Level 1 / Dark Charcoal
     mutedTitanium: '#181820', // Surface Level 2 / Warm Dark Surface
-    coldSteel: '#262632', // Divider & Boundary Lines
+    coldSteel: '#262632', // Divider Lines
     metallicSubtle: '#3A3A4A', // Secondary Line Accents
     textPrimary: '#F7F6F4', // Warm Alabaster White
     textSecondary: '#C5C2BD', // Soft Silver
     textTertiary: '#7E7C77', // Muted Shadow Text
     accentPearl: '#E2DFD8', // Natural Stone Pearl Accent
     accentChampagne: '#D4C5A9', // Soft Champagne Accent
-    accentBronze: '#C5A880', // Warm Bronze Highlight
   },
   typography: {
     fonts: {
-      display: 'Syne, sans-serif',
-      mono: 'Space Grotesk, monospace',
-      sans: 'Inter, sans-serif',
+      primary: 'Inter, sans-serif',
     },
     scale: {
-      displayHero: 'text-5xl md:text-8xl lg:text-[100px] font-bold tracking-tight leading-[0.92]',
-      displayTitle: 'text-3xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[0.98]',
-      sectionTitle: 'text-2xl md:text-5xl font-bold tracking-tight',
-      cardTitle: 'text-xl md:text-3xl font-semibold tracking-tight',
-      bodyLarge: 'text-lg md:text-2xl font-light leading-relaxed text-[#C5C2BD]',
-      bodyBase: 'text-sm md:text-base font-normal leading-relaxed text-[#9C9890]',
-      bodySmall: 'text-xs md:text-sm font-normal text-[#7E7C77]',
-      monoPlacard: 'font-mono-tech text-xs tracking-widest uppercase text-[#C5C2BD]',
+      displayHero: 'font-sans text-5xl md:text-8xl lg:text-[96px] font-bold tracking-tight leading-[0.92]',
+      displayTitle: 'font-sans text-3xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[0.98]',
+      sectionTitle: 'font-sans text-2xl md:text-5xl font-bold tracking-tight',
+      cardTitle: 'font-sans text-xl md:text-3xl font-semibold tracking-tight',
+      bodyLarge: 'font-sans text-lg md:text-2xl font-light leading-relaxed text-[#C5C2BD]',
+      bodyBase: 'font-sans text-sm md:text-base font-normal leading-relaxed text-[#9C9890]',
+      bodySmall: 'font-sans text-xs md:text-sm font-normal text-[#7E7C77]',
+      labelCaps: 'font-sans text-xs tracking-widest uppercase font-medium text-[#C5C2BD]',
     },
   },
   spacing: {
