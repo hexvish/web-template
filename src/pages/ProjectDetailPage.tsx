@@ -79,7 +79,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
           </div>
         </div>
 
-        {/* SIGNATURE MOMENT 07: Scroll Storytelling (Sticky Sidebar Metrics) */}
+        {/* Scroll Storytelling */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 mb-24">
           {/* Left Column: Sticky Spatial Metrics */}
           <div className="lg:col-span-4 space-y-8">
@@ -90,7 +90,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
               </div>
 
               <div className="space-y-5">
-                {project.metrics.map((metric, idx) => (
+                {project.metrics.map((metric: { label: string; value: string; unit: string }, idx: number) => (
                   <div key={idx} className="flex items-center justify-between font-sans text-xs">
                     <span className="text-[#7E7C77] font-medium">{metric.label}</span>
                     <span className="font-bold text-[#F7F6F4]">
@@ -105,7 +105,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
                   Craft Disciplines
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  {project.technicalStack.map((tech, idx) => (
+                  {project.technicalStack.map((tech: string, idx: number) => (
                     <span
                       key={idx}
                       className="font-sans text-xs text-white bg-[#070709] px-3 py-1.5 border border-white/10 rounded-full font-medium"
@@ -150,7 +150,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
               </div>
             </div>
 
-            {/* SIGNATURE MOMENT 06: Gallery Experience */}
+            {/* Gallery Experience */}
             <div className="pt-8 border-t border-white/10 space-y-8">
               <div className="font-sans text-xs text-[#E2DFD8] uppercase tracking-widest font-medium">
                 Installation Gallery (Click Image to Focus)
@@ -165,7 +165,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
               )}
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-                {project.galleryImages.map((img, idx) => (
+                {project.galleryImages.map((img: string, idx: number) => (
                   <div key={idx} onClick={() => setActiveLightboxImg(img)}>
                     <ImageCard
                       src={img}
@@ -202,9 +202,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
         </div>
       </div>
 
-      {/* ========================================================================= */}
-      {/* SIGNATURE MOMENT 06: GALLERY LIGHTBOX MODAL */}
-      {/* ========================================================================= */}
+      {/* Gallery Lightbox Modal */}
       <AnimatePresence>
         {activeLightboxImg && (
           <motion.div

@@ -19,7 +19,6 @@ export const BentoCard: React.FC<BentoCardProps> = ({
   const containerRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
 
-  // SIGNATURE MOMENT 02: Scroll-Driven Project Expansion
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start end', 'center center'],
@@ -29,11 +28,6 @@ export const BentoCard: React.FC<BentoCardProps> = ({
     scrollYProgress,
     [0, 1],
     expandOnScroll ? [0.96, 1.02] : [1, 1]
-  );
-  const cardBorderAlpha = useTransform(
-    scrollYProgress,
-    [0, 1],
-    expandOnScroll ? [0.08, 0.25] : [0.1, 0.1]
   );
 
   return (
@@ -51,7 +45,7 @@ export const BentoCard: React.FC<BentoCardProps> = ({
       onClick={() => onSelect?.(project)}
       className={`group relative bg-[#0E0E12] border border-white/10 hover:border-white/40 transition-all duration-700 rounded-sm overflow-hidden flex flex-col justify-between cursor-pointer shadow-[0_35px_80px_rgba(0,0,0,0.85)] ${className}`}
     >
-      {/* Background Gallery Image with SIGNATURE MOMENT 03: Living Media Slow Pan */}
+      {/* Background Gallery Image */}
       <div className="absolute inset-0 z-0 bg-[#070709] overflow-hidden">
         <motion.img
           src={project.heroImage}
@@ -101,7 +95,7 @@ export const BentoCard: React.FC<BentoCardProps> = ({
 
         {/* Hover Reveal Metric Strip */}
         <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-500 grid grid-cols-2 sm:grid-cols-4 gap-6 pt-6 border-t border-white/15 bg-[#070709] p-6 rounded-sm">
-          {project.metrics.map((metric, idx) => (
+          {project.metrics.map((metric: { label: string; value: string; unit: string }, idx: number) => (
             <div key={idx} className="flex flex-col">
               <span className="font-sans text-[11px] text-[#7E7C77] uppercase tracking-wider font-medium">
                 {metric.label}

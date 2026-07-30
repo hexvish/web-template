@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
-import { CheckCircle2, ArrowRight } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import { PLACEHOLDER_CAPABILITIES } from '@/data/placeholderData';
 import { SectionTitle } from '@/components/common/SectionTitle';
 import { FeatureCard } from '@/components/cards/FeatureCard';
-import { Button } from '@/components/common/Button';
 import { Tag } from '@/components/common/Tag';
 
 interface CapabilitiesPageProps {
@@ -38,7 +37,7 @@ export const CapabilitiesPage: React.FC<CapabilitiesPageProps> = ({ onNavigate }
               <div className="font-sans text-xs text-[#E2DFD8] mb-2 font-medium">
                 0{idx + 1}
               </div>
-              <div className="font-display text-base md:text-lg font-bold truncate">
+              <div className="font-sans text-base md:text-lg font-bold truncate">
                 {cap.title}
               </div>
             </button>
@@ -58,7 +57,7 @@ export const CapabilitiesPage: React.FC<CapabilitiesPageProps> = ({ onNavigate }
                 </span>
               </div>
 
-              <h2 className="font-display text-3xl sm:text-5xl font-bold text-white">
+              <h2 className="font-sans text-3xl sm:text-5xl font-bold text-white">
                 {activeCap.title}
               </h2>
 
@@ -68,7 +67,7 @@ export const CapabilitiesPage: React.FC<CapabilitiesPageProps> = ({ onNavigate }
 
               {/* Feature Checklist */}
               <div className="space-y-4 pt-6 border-t border-white/10">
-                {activeCap.features.map((feat, idx) => (
+                {activeCap.features.map((feat: string, idx: number) => (
                   <div key={idx} className="flex items-center gap-3.5 font-sans text-sm text-[#F7F6F4]">
                     <CheckCircle2 className="w-4 h-4 text-[#E2DFD8] shrink-0" />
                     <span>{feat}</span>
@@ -84,7 +83,7 @@ export const CapabilitiesPage: React.FC<CapabilitiesPageProps> = ({ onNavigate }
                   PERFORMANCE BENCHMARK
                 </div>
 
-                <div className="font-display text-3xl font-bold text-white mb-3">
+                <div className="font-sans text-3xl font-bold text-white mb-3">
                   {activeCap.metricsSpec}
                 </div>
 
