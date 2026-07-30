@@ -12,6 +12,7 @@ export const WorkListingPage: React.FC<WorkListingPageProps> = ({ onSelectProjec
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [viewMode, setViewMode] = useState<'masonry' | 'table'>('masonry');
+  const [hoveredProjectId, setHoveredProjectId] = useState<string | null>(null);
 
   const categories = [
     'All',
@@ -104,19 +105,28 @@ export const WorkListingPage: React.FC<WorkListingPageProps> = ({ onSelectProjec
         </div>
 
         {/* ========================================================================= */}
-        {/* EDITORIAL MASONRY GALLERY (NATURAL HEIGHTS & VARIED ASPECT RATIOS) */}
+        {/* EDITORIAL MASONRY GALLERY WITH FOCUS CURATION */}
         {/* ========================================================================= */}
         {viewMode === 'masonry' ? (
           <div className="columns-1 md:columns-2 lg:columns-3 gap-8 space-y-8">
-            {filteredProjects.map((project, index) => (
-              <div key={project.id} className="break-inside-avoid">
-                <ProjectCard
-                  project={project}
-                  onSelect={onSelectProject}
-                  aspectRatio={aspectRatios[index % aspectRatios.length]}
-                />
-              </div>
-            ))}
+            {filteredProjects.map((project, index) => {
+              const isDimmed = hoveredProjectId !== null && hoveredProjectId !== project.id;
+              return (
+                <div
+                  key={project.id}
+                  className="break-inside-avoid transition-all duration-500"
+                  onMouseEnter={() => setHoveredProjectId(project.id)}
+                  onMouseLeave={() => setHoveredProjectId(null)}
+                >
+                  <ProjectCard
+                    project={project}
+                    onSelect={onSelectProject}
+                    aspectRatio={aspectRatios[index % aspectRatios.length]}
+                    isDimmed={isDimmed}
+                  />
+                </div>
+              );
+            })}
           </div>
         ) : (
           /* INDEX TABLE VIEW */

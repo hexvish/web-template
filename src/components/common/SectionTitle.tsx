@@ -26,12 +26,13 @@ export const SectionTitle: React.FC<SectionTitleProps> = ({
   return (
     <div className={`flex flex-col md:flex-row md:items-end justify-between gap-8 mb-14 md:mb-20 ${className}`}>
       <div className={`flex flex-col max-w-4xl ${alignStyles[align]}`}>
+        {/* V9 Heading Blur & Vertical Reveal Choreography */}
         <motion.h2
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F7F6F4] leading-[1.02]"
+          initial={{ opacity: 0, y: 25, filter: 'blur(6px)' }}
+          whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="font-sans text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F7F6F4] leading-[1.02]"
         >
           {title}
         </motion.h2>
@@ -40,8 +41,8 @@ export const SectionTitle: React.FC<SectionTitleProps> = ({
           <motion.p
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: 0.7, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
             className="mt-4 text-base md:text-xl text-[#C5C2BD] max-w-2xl font-light leading-relaxed"
           >
             {subtitle}
@@ -54,7 +55,7 @@ export const SectionTitle: React.FC<SectionTitleProps> = ({
           initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.2 }}
+          transition={{ duration: 0.7, delay: 0.2 }}
           className="shrink-0"
         >
           {action}

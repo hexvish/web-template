@@ -10,6 +10,7 @@ interface ProjectCardProps {
   aspectRatio?: 'landscape' | 'portrait' | 'square' | 'wide' | 'tall' | 'classic';
   showMetrics?: boolean;
   className?: string;
+  isDimmed?: boolean;
 }
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({
@@ -18,6 +19,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   aspectRatio = 'landscape',
   showMetrics = true,
   className = '',
+  isDimmed = false,
 }) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
@@ -28,8 +30,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   const mouseXSpring = useSpring(x, { stiffness: 220, damping: 25 });
   const mouseYSpring = useSpring(y, { stiffness: 220, damping: 25 });
 
-  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ['4deg', '-4deg']);
-  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ['-4deg', '4deg']);
+  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ['2.5deg', '-2.5deg']);
+  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ['-2.5deg', '2.5deg']);
 
   const [spotlightPos, setSpotlightPos] = useState({ x: 50, y: 50 });
 
@@ -74,15 +76,18 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         rotateY,
         transformStyle: 'preserve-3d',
       }}
-      initial={{ opacity: 0, y: 35 }}
+      initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
+      whileHover={{ y: -4 }}
       viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={handleMouseLeave}
       onClick={() => onSelect?.(project)}
-      className={`group relative flex flex-col h-auto bg-[#0E0E12] border border-white/10 hover:border-white/30 transition-all duration-700 rounded-sm overflow-hidden cursor-pointer shadow-[0_25px_60px_rgba(0,0,0,0.65)] ${className}`}
+      className={`group relative flex flex-col h-auto bg-[#0E0E12] border border-white/10 hover:border-white/30 transition-all duration-500 rounded-sm overflow-hidden cursor-pointer shadow-[0_25px_60px_rgba(0,0,0,0.65)] ${
+        isDimmed ? 'opacity-50 scale-[0.99] filter blur-[0.5px]' : 'opacity-100'
+      } ${className}`}
     >
       {/* Soft Light Reflection */}
       <div
@@ -92,17 +97,17 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         }}
       />
 
-      {/* Media Container with Dynamic Aspect Ratio */}
+      {/* Media Container with Micro Scale */}
       <div className={`relative w-full ${aspectStyles[aspectRatio]} overflow-hidden bg-[#070709]`}>
         <motion.img
           src={project.heroImage}
           alt={project.title}
-          animate={{ scale: isHovered ? 1.05 : 1.01 }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          animate={{ scale: isHovered ? 1.03 : 1.0 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-700 filter brightness-95 contrast-105"
         />
 
-        {/* Ambient Overlay */}
+        {/* Overlay Ambient Vignette */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#0E0E12] via-[#0E0E12]/15 to-transparent opacity-80" />
 
         {/* Category Tag */}
@@ -114,10 +119,10 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
 
         {/* Action Circle */}
         <div className="absolute top-5 right-5 z-10 w-10 h-10 rounded-full bg-[#070709]/70 backdrop-blur-md border border-white/20 group-hover:bg-[#F7F6F4] group-hover:border-[#F7F6F4] flex items-center justify-center transition-all duration-500 shadow-xl">
-          <ArrowUpRight className="w-4 h-4 text-white group-hover:text-[#070709] transition-colors" />
+          <ArrowUpRight className="w-4 h-4 text-white group-hover:text-[#070709] transition-colors duration-300" />
         </div>
 
-        {/* Primary Metric Badge (Hover Reveal Only) */}
+        {/* Primary Metric Badge */}
         {showMetrics && project.metrics[0] && (
           <div className="absolute bottom-5 right-5 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 hidden sm:flex items-center gap-2 bg-[#070709]/85 backdrop-blur-md px-3.5 py-1 border border-white/10 rounded-full">
             <span className="font-sans text-xs text-white">
@@ -127,7 +132,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         )}
       </div>
 
-      {/* Content Section: Tight Natural Flowing Layout (No Forced Equal Height Gaps) */}
+      {/* Content Section */}
       <div className="p-7 sm:p-8 bg-[#0E0E12] border-t border-white/[0.06] relative z-10 flex flex-col justify-start">
         <div className="font-sans text-xs text-[#C5C2BD] mb-1.5 font-medium">
           {project.subtitle}
@@ -141,7 +146,6 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           {project.description}
         </p>
 
-        {/* CTA Link Tightly Flowing at Bottom */}
         <div className="mt-5 pt-4 border-t border-white/[0.06] flex items-center justify-between">
           <Button variant="textLink">Explore Project</Button>
         </div>

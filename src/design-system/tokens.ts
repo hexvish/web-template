@@ -1,6 +1,6 @@
 /**
  * SPATIAL DESIGN STUDIO DESIGN SYSTEM TOKENS
- * Single Source of Truth: Unified Font Family (Inter), 3 Button Variants, Single Spacing Scale.
+ * V9 Unified Motion Choreography & Experience Tokens.
  */
 
 export const DESIGN_TOKENS = {
@@ -54,10 +54,15 @@ export const DESIGN_TOKENS = {
     level1: 'shadow-[0_15px_40px_rgba(0,0,0,0.8)]',
     level2: 'shadow-[0_30px_70px_rgba(0,0,0,0.9)]',
   },
+  // V9 Unified Motion System Specifications
   motion: {
-    transitionFast: { duration: 0.3, ease: [0.16, 1, 0.3, 1] },
-    transitionBase: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
-    transitionSlow: { duration: 1.0, ease: [0.16, 1, 0.3, 1] },
+    easeCustom: [0.16, 1, 0.3, 1] as const,
+    durationFast: 0.16,    // 150-180ms micro-interactions
+    durationNormal: 0.32,  // 250-350ms component reveals
+    durationSlow: 0.65,    // 500-700ms page & large transitions
+    transitionFast: { duration: 0.16, ease: [0.16, 1, 0.3, 1] },
+    transitionNormal: { duration: 0.32, ease: [0.16, 1, 0.3, 1] },
+    transitionSlow: { duration: 0.65, ease: [0.16, 1, 0.3, 1] },
   },
 } as const;
 

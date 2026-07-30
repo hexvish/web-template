@@ -22,20 +22,25 @@ export const FeatureCard: React.FC<FeatureCardProps> = ({ capability, index, onS
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 25 }}
       whileInView={{ opacity: 1, y: 0 }}
+      whileHover={{ y: -3 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.8, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.65, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
       onClick={onSelect}
-      className="group relative bg-[#0E0E12] border border-white/10 hover:border-white/30 transition-all duration-700 rounded-sm p-8 md:p-10 flex flex-col justify-between cursor-pointer"
+      className="group relative bg-[#0E0E12] border border-white/10 hover:border-white/30 transition-all duration-500 rounded-sm p-8 md:p-10 flex flex-col justify-between cursor-pointer shadow-[0_20px_50px_rgba(0,0,0,0.6)]"
     >
       <div>
-        {/* Abstract Spatial Icon */}
-        <div className="w-14 h-14 rounded-full bg-[#181820] border border-white/15 flex items-center justify-center text-[#E2DFD8] group-hover:bg-[#F7F6F4] group-hover:text-[#070709] transition-colors duration-500 mb-8">
-          <IconComponent className="w-6 h-6" />
-        </div>
+        {/* Abstract Spatial Icon with Subtle Rotation & Lift */}
+        <motion.div
+          whileHover={{ rotate: 3.5, y: -2 }}
+          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+          className="w-14 h-14 rounded-full bg-[#181820] border border-white/15 flex items-center justify-center text-[#E2DFD8] group-hover:bg-[#F7F6F4] group-hover:text-[#070709] transition-colors duration-500 mb-8"
+        >
+          <IconComponent className="w-6 h-6 transition-transform duration-300" />
+        </motion.div>
 
-        <h3 className="font-sans text-2xl font-bold text-white mb-3 group-hover:text-[#E2DFD8] transition-colors leading-tight">
+        <h3 className="font-sans text-2xl font-bold text-white mb-3 group-hover:text-[#E2DFD8] transition-colors duration-300 leading-tight">
           {capability.title}
         </h3>
 

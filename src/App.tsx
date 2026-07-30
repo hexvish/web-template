@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { HomePage } from '@/pages/HomePage';
@@ -58,6 +59,8 @@ export function App() {
     else if (selectedProject.category.includes('Environments')) currentMood = 'emerald';
   }
 
+  const pageKey = selectedProject ? `project-${selectedProject.id}` : activePage;
+
   const renderCurrentPage = () => {
     if (selectedProject) {
       return (
@@ -96,7 +99,7 @@ export function App() {
 
   return (
     <div className="relative min-h-screen bg-[#070709] text-[#F7F6F4] flex flex-col font-sans selection:bg-[#E2DFD8] selection:text-[#070709]">
-      {/* Page-Aware Atmospheric Presence System */}
+      {/* Page-Aware Atmospheric Presence System (Remains Alive During Transitions) */}
       <AtmosphericPresence intensity={currentIntensity} mood={currentMood} />
 
       {/* Global Navbar Header */}
@@ -105,8 +108,20 @@ export function App() {
         onNavigate={handleNavigate}
       />
 
-      {/* Main Content Body */}
-      <main className="flex-grow z-10">{renderCurrentPage()}</main>
+      {/* V9 Choreographed Page Transition Container */}
+      <main className="flex-grow z-10">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={pageKey}
+            initial={{ opacity: 0, y: 15, filter: 'blur(4px)' }}
+            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            exit={{ opacity: 0, y: -10, filter: 'blur(4px)' }}
+            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+          >
+            {renderCurrentPage()}
+          </motion.div>
+        </AnimatePresence>
+      </main>
 
       {/* Global Exhibition Footer */}
       <Footer onNavigate={handleNavigate} />

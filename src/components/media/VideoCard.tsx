@@ -1,90 +1,101 @@
-import React, { useRef, useState } from 'react';
-import { Volume2, VolumeX, Play, Pause } from 'lucide-react';
+import React, { useRef, useState, useEffect } from 'react';
+import { motion, useInView } from 'framer-motion';
+import { Play, Pause } from 'lucide-react';
 
 interface VideoCardProps {
   src: string;
   poster?: string;
   caption?: string;
-  aspectRatio?: 'landscape' | 'wide' | 'square';
-  className?: string;
+  aspectRatio?: 'landscape' | 'portrait' | 'wide';
 }
 
 export const VideoCard: React.FC<VideoCardProps> = ({
   src,
-  poster,
+  poster = 'https://images.unsplash.com/photo-1508739773434-c26b3d09e071?q=80&w=1600&auto=format&fit=crop',
   caption,
-  aspectRatio = 'wide',
-  className = '',
+  aspectRatio = 'landscape',
 }) => {
+  const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [isMuted, setIsMuted] = useState(true);
+  const isInView = useInView(containerRef, { amount: 0.5 });
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (isInView) {
+      const playPromise = video.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => setIsPlaying(true))
+          .catch(() => setIsPlaying(false));
+      }
+    } else {
+      video.pause();
+      setIsPlaying(false);
+    }
+  }, [isInView]);
 
   const togglePlay = () => {
-    if (videoRef.current) {
-      if (isPlaying) {
-        videoRef.current.pause();
-      } else {
-        videoRef.current.play();
-      }
-      setIsPlaying(!isPlaying);
-    }
-  };
-
-  const toggleMute = () => {
-    if (videoRef.current) {
-      videoRef.current.muted = !isMuted;
-      setIsMuted(!isMuted);
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      video.play();
+      setIsPlaying(true);
+    } else {
+      video.pause();
+      setIsPlaying(false);
     }
   };
 
   const aspectStyles = {
     landscape: 'aspect-[16/10]',
+    portrait: 'aspect-[4/5]',
     wide: 'aspect-[21/9]',
-    square: 'aspect-square',
   };
 
   return (
-    <div className={`relative bg-[#090A0F] border border-white/[0.07] rounded-sm overflow-hidden group ${aspectStyles[aspectRatio]} ${className}`}>
+    <div
+      ref={containerRef}
+      className={`relative w-full ${aspectStyles[aspectRatio]} bg-[#070709] border border-white/10 rounded-sm overflow-hidden group cursor-pointer shadow-[0_30px_70px_rgba(0,0,0,0.8)]`}
+      onClick={togglePlay}
+    >
+      {/* Poster Image Dissolve */}
+      <motion.img
+        src={poster}
+        alt="Video Poster"
+        animate={{ opacity: isLoaded && isPlaying ? 0 : 1 }}
+        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+        className="absolute inset-0 w-full h-full object-cover z-10 filter brightness-90"
+      />
+
+      {/* Embedded HTML5 Video */}
       <video
         ref={videoRef}
         src={src}
         poster={poster}
-        autoPlay
-        loop
         muted
+        loop
         playsInline
-        className="w-full h-full object-cover opacity-85 group-hover:opacity-100 transition-opacity duration-500"
+        onLoadedData={() => setIsLoaded(true)}
+        className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-700"
       />
 
-      {/* Dark Ambient Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#090A0F]/80 via-transparent to-black/20 pointer-events-none" />
-
-      {/* Video Controls Bar */}
-      <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between z-10">
-        <div className="flex items-center gap-2">
-          <button
-            onClick={togglePlay}
-            className="w-8 h-8 rounded-sm bg-[#090A0F]/80 border border-white/10 hover:border-[#00F0FF] flex items-center justify-center text-white transition-colors"
-          >
-            {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-          </button>
-          <button
-            onClick={toggleMute}
-            className="w-8 h-8 rounded-sm bg-[#090A0F]/80 border border-white/10 hover:border-[#00F0FF] flex items-center justify-center text-white transition-colors"
-          >
-            {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
-          </button>
-          {caption && (
-            <span className="hidden sm:inline font-mono-tech text-xs text-[#9CA3AF] ml-2">
-              {caption}
-            </span>
-          )}
+      {/* Control Overlay Dissolve */}
+      <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors duration-500 z-20 flex flex-col justify-between p-6">
+        <div className="flex justify-end">
+          <div className="w-10 h-10 rounded-full bg-[#070709]/80 backdrop-blur-md border border-white/20 flex items-center justify-center text-white opacity-80 group-hover:opacity-100 transition-all duration-300">
+            {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 ml-0.5" />}
+          </div>
         </div>
 
-        <span className="font-mono-tech text-[10px] text-[#00F0FF] bg-[#090A0F]/80 px-2 py-1 border border-white/10 rounded-sm">
-          [ REAL-TIME_LOOP / 240FPS ]
-        </span>
+        {caption && (
+          <div className="font-sans text-xs text-[#E2DFD8] bg-[#070709]/80 backdrop-blur-md px-4 py-2 border border-white/10 rounded-full self-start font-medium uppercase tracking-wider">
+            {caption}
+          </div>
+        )}
       </div>
     </div>
   );
