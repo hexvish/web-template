@@ -8,14 +8,16 @@ import {
   Office,
   Testimonial,
   Award,
+  CareerRole,
+  DownloadItem,
   Article,
   MediaAsset,
 } from '@/types/cms';
 
-export type { Project, Client, Technology, Industry, Service, TeamMember, Office, Testimonial, Award, Article, MediaAsset };
+export type { Project, Client, Technology, Industry, Service, TeamMember, Office, Testimonial, Award, CareerRole, DownloadItem, Article, MediaAsset };
 
 // =========================================================================
-// 1. MEDIA LIBRARY (150 Structured Assets)
+// 1. MEDIA LIBRARY (200+ Structured Assets)
 // =========================================================================
 const RAW_IMAGE_SEEDS = [
   'https://images.unsplash.com/photo-1508739773434-c26b3d09e071',
@@ -33,7 +35,7 @@ const RAW_IMAGE_SEEDS = [
 ];
 
 export const MEDIA_STORE: Record<string, MediaAsset> = {};
-for (let i = 1; i <= 150; i++) {
+for (let i = 1; i <= 210; i++) {
   const seed = RAW_IMAGE_SEEDS[i % RAW_IMAGE_SEEDS.length];
   const id = `media-asset-${i.toString().padStart(3, '0')}`;
   MEDIA_STORE[id] = {
@@ -44,8 +46,8 @@ for (let i = 1; i <= 150; i++) {
     photographer: i % 2 === 0 ? 'Sora Kinoshita' : 'Elena Vance',
     copyright: 'Acemetrics Experiential Technology 2026',
     dimensions: { width: 3840, height: 2160 },
-    tags: ['Spatial', 'Installation', 'Acemetrics'],
-    assetType: i % 10 === 0 ? 'video' : 'image',
+    tags: ['Spatial Architecture', 'Kinetic', 'Acemetrics'],
+    assetType: i % 8 === 0 ? 'video' : 'image',
   };
 }
 
@@ -84,7 +86,7 @@ export const OFFICES_STORE: Office[] = [
 ];
 
 // =========================================================================
-// 3. TEAM MEMBERS MODEL (6 Core Leaders)
+// 3. TEAM MEMBERS MODEL (8 Core Leaders)
 // =========================================================================
 export const TEAM_STORE: TeamMember[] = [
   {
@@ -143,14 +145,34 @@ export const TEAM_STORE: TeamMember[] = [
     name: 'Amara Okafor',
     role: 'Director of Permanent Operations',
     photo: MEDIA_STORE['media-asset-006'].url,
-    biography: 'Ensures 99.99% operational permanence across Acemetrics 25+ global museum and retail flagship installations.',
+    biography: 'Ensures 99.99% operational permanence across Acemetrics 30+ global museum and retail flagship installations.',
     expertise: ['24/7 Monitoring', 'Failover Telemetry', 'Client Commissioning'],
     officeId: 'off-ny',
+  },
+  {
+    id: 'team-07',
+    slug: 'nicolas-dubois',
+    name: 'Nicolas Dubois',
+    role: 'Technical Projection Director',
+    photo: MEDIA_STORE['media-asset-007'].url,
+    biography: 'Specialist in 3D laser mapping, multi-projector edge warp, and architectural dome alignment.',
+    expertise: ['Projection Mapping', 'Laser Calibration', 'Warp Engines'],
+    officeId: 'off-london',
+  },
+  {
+    id: 'team-08',
+    slug: 'yuki-takahashi',
+    name: 'Yuki Takahashi',
+    role: 'Senior Realtime Shader Developer',
+    photo: MEDIA_STORE['media-asset-008'].url,
+    biography: 'Author of custom Acemetrics GLSL fragment shaders rendering high-density fluid and particle physics.',
+    expertise: ['GLSL Shaders', 'CUDA Acceleration', 'TouchDesigner'],
+    officeId: 'off-tokyo',
   },
 ];
 
 // =========================================================================
-// 4. CLIENTS MODEL (10 Fictional Enterprise Clients across Families)
+// 4. CLIENTS MODEL (12 Enterprise Clients across Recurring Families)
 // =========================================================================
 export const CLIENTS_STORE: Client[] = [
   {
@@ -220,7 +242,7 @@ export const CLIENTS_STORE: Client[] = [
     id: 'client-apex-auto',
     slug: 'apex-automotive-group',
     name: 'Apex Automotive Group',
-    industryId: 'ind-[#070709]',
+    industryId: 'ind-automotive',
     logo: 'Apex Auto',
     description: 'Electric vehicle innovator crafting interactive showroom displays.',
     headquarters: 'Munich, Germany',
@@ -256,10 +278,30 @@ export const CLIENTS_STORE: Client[] = [
     headquarters: 'Dubai, UAE',
     projectIds: ['proj-25'],
   },
+  {
+    id: 'client-oasis-resorts',
+    slug: 'oasis-hospitality-group',
+    name: 'Oasis Luxury Resorts',
+    industryId: 'ind-hospitality',
+    logo: 'Oasis Resorts',
+    description: 'Ultra-luxury hospitality group crafting reactive resort sanctuaries.',
+    headquarters: 'Bali, Indonesia',
+    projectIds: ['proj-26', 'proj-27'],
+  },
+  {
+    id: 'client-metro-transit',
+    slug: 'metro-transit-authority',
+    name: 'Metro Transit Authority',
+    industryId: 'ind-airports',
+    logo: 'Metro Transit',
+    description: 'Public transit agency modernizing metropolitan subway stations.',
+    headquarters: 'New York, NY, USA',
+    projectIds: ['proj-28', 'proj-29', 'proj-30'],
+  },
 ];
 
 // =========================================================================
-// 5. INDUSTRIES MODEL (8 Target Sectors)
+// 5. INDUSTRIES MODEL (10 Target Sectors)
 // =========================================================================
 export const INDUSTRIES_STORE: Industry[] = [
   {
@@ -280,7 +322,7 @@ export const INDUSTRIES_STORE: Industry[] = [
     coverImage: MEDIA_STORE['media-asset-002'].url,
     useCases: ['Interactive Timeline Walls', 'Digital Archive Tables', 'Projection Domes'],
     serviceIds: ['serv-01', 'serv-03', 'serv-05'],
-    projectIds: ['proj-05', 'proj-06', 'proj-07', 'proj-08'],
+    projectIds: ['proj-05', 'proj-06', 'proj-07', 'proj-08', 'proj-28'],
   },
   {
     id: 'ind-corporate',
@@ -300,7 +342,7 @@ export const INDUSTRIES_STORE: Industry[] = [
     coverImage: MEDIA_STORE['media-asset-004'].url,
     useCases: ['Transit Wayfinding Monoliths', 'Relaxation Light Canopies', 'Generative Tunnel Portals'],
     serviceIds: ['serv-02', 'serv-05', 'serv-08'],
-    projectIds: ['proj-16', 'proj-17', 'proj-18'],
+    projectIds: ['proj-16', 'proj-17', 'proj-18', 'proj-29', 'proj-30'],
   },
   {
     id: 'ind-healthcare',
@@ -340,12 +382,32 @@ export const INDUSTRIES_STORE: Industry[] = [
     coverImage: MEDIA_STORE['media-asset-008'].url,
     useCases: ['Expo Kinetic Pavilions', 'Responsive Hotel Portals', 'Generative Event Displays'],
     serviceIds: ['serv-01', 'serv-02', 'serv-06'],
-    projectIds: ['proj-25'],
+    projectIds: ['proj-25', 'proj-26', 'proj-27'],
+  },
+  {
+    id: 'ind-government',
+    slug: 'government-smart-cities',
+    title: 'Government & Smart City Centers',
+    description: 'Civic command rooms, public data visualization monoliths, and urban planning tables.',
+    coverImage: MEDIA_STORE['media-asset-009'].url,
+    useCases: ['Civic Command Monoliths', 'Urban Planning Tables', 'Public Information Canopies'],
+    serviceIds: ['serv-01', 'serv-07'],
+    projectIds: ['proj-28'],
+  },
+  {
+    id: 'ind-events',
+    slug: 'temporary-brand-activations',
+    title: 'Temporary Brand Activations',
+    description: 'Rapid-deployment kinetic stages, mobile projection domes, and interactive festival portals.',
+    coverImage: MEDIA_STORE['media-asset-010'].url,
+    useCases: ['Kinetic Brand Stages', 'Pop-Up Projection Spheres', 'Interactive Festival Gates'],
+    serviceIds: ['serv-02', 'serv-05'],
+    projectIds: ['proj-27'],
   },
 ];
 
 // =========================================================================
-// 6. TECHNOLOGIES MODEL (12 Core Acemetrics Tech Components)
+// 6. TECHNOLOGIES MODEL (15 Acemetrics Core Tech Engines)
 // =========================================================================
 export const TECHNOLOGIES_STORE: Technology[] = [
   {
@@ -354,7 +416,7 @@ export const TECHNOLOGIES_STORE: Technology[] = [
     name: 'TouchDesigner Node Engine',
     category: 'Software',
     description: 'High-performance visual programming framework driving real-time 4K shader pipelines and sensor I/O.',
-    projectIds: ['proj-01', 'proj-05', 'proj-09', 'proj-13', 'proj-16', 'proj-21'],
+    projectIds: ['proj-01', 'proj-05', 'proj-09', 'proj-13', 'proj-16', 'proj-21', 'proj-28'],
     serviceIds: ['serv-02'],
   },
   {
@@ -363,7 +425,7 @@ export const TECHNOLOGIES_STORE: Technology[] = [
     name: 'Unreal Engine 5 Realtime Graphics',
     category: 'Software',
     description: 'Photorealistic real-time Nanite & Lumen rendering engine driving spatial display walls.',
-    projectIds: ['proj-02', 'proj-06', 'proj-10', 'proj-14', 'proj-17', 'proj-22'],
+    projectIds: ['proj-02', 'proj-06', 'proj-10', 'proj-14', 'proj-17', 'proj-22', 'proj-29'],
     serviceIds: ['serv-02'],
   },
   {
@@ -372,7 +434,7 @@ export const TECHNOLOGIES_STORE: Technology[] = [
     name: 'Unity 3D Interactive Engine',
     category: 'Software',
     description: 'Cross-platform interactive simulation engine powering multi-touch kiosks and mobile controllers.',
-    projectIds: ['proj-03', 'proj-07', 'proj-11', 'proj-18', 'proj-24'],
+    projectIds: ['proj-03', 'proj-07', 'proj-11', 'proj-18', 'proj-24', 'proj-30'],
     serviceIds: ['serv-07'],
   },
   {
@@ -399,7 +461,7 @@ export const TECHNOLOGIES_STORE: Technology[] = [
     name: 'Wavefield Acoustic Synthesis',
     category: 'Acoustic',
     description: 'Spatial audio DSP algorithms placing localized virtual sound objects within millimeter precision.',
-    projectIds: ['proj-03', 'proj-07', 'proj-11', 'proj-19', 'proj-25'],
+    projectIds: ['proj-03', 'proj-07', 'proj-11', 'proj-19', 'proj-25', 'proj-26'],
     serviceIds: ['serv-03'],
   },
   {
@@ -408,16 +470,16 @@ export const TECHNOLOGIES_STORE: Technology[] = [
     name: 'Ultra-Dense Micro-LED Arrays',
     category: 'Hardware',
     description: '0.9mm pixel pitch seamless curved LED tiles delivering 2,500 nits brightness and true black levels.',
-    projectIds: ['proj-01', 'proj-09', 'proj-13', 'proj-16', 'proj-23'],
+    projectIds: ['proj-01', 'proj-09', 'proj-13', 'proj-16', 'proj-23', 'proj-28'],
     serviceIds: ['serv-01', 'serv-04'],
   },
   {
-    id: 'tech-[#070709]shaders',
+    id: 'tech-shaders',
     slug: 'realtime-shaders',
     name: 'Realtime Fragment Shaders',
     category: 'Software',
     description: 'Custom GLSL GPU shaders rendering generative fluid, particle, and mathematical optics.',
-    projectIds: ['proj-02', 'proj-05', 'proj-10', 'proj-14', 'proj-21'],
+    projectIds: ['proj-02', 'proj-05', 'proj-10', 'proj-14', 'proj-21', 'proj-27'],
     serviceIds: ['serv-02'],
   },
   {
@@ -426,7 +488,7 @@ export const TECHNOLOGIES_STORE: Technology[] = [
     name: 'LiDAR Spatial Motion Tracking',
     category: 'AI / Sensing',
     description: 'Solid-state LiDAR lasers mapping multi-person positioning across 360-degree room volumes.',
-    projectIds: ['proj-02', 'proj-06', 'proj-10', 'proj-17', 'proj-20'],
+    projectIds: ['proj-02', 'proj-06', 'proj-10', 'proj-17', 'proj-20', 'proj-29'],
     serviceIds: ['serv-04'],
   },
   {
@@ -456,10 +518,37 @@ export const TECHNOLOGIES_STORE: Technology[] = [
     projectIds: ['proj-04', 'proj-12', 'proj-18', 'proj-23'],
     serviceIds: ['serv-06'],
   },
+  {
+    id: 'tech-projection-warp',
+    slug: 'projection-mapping-warper',
+    name: 'Multi-Projector Warp & Blend Engine',
+    category: 'Optical',
+    description: 'Auto-calibrating 3D mesh warp engine mapping multi-projector outputs onto non-planar surfaces.',
+    projectIds: ['proj-06', 'proj-17', 'proj-24', 'proj-30'],
+    serviceIds: ['serv-05'],
+  },
+  {
+    id: 'tech-liquid-cooling',
+    slug: 'liquid-cooled-heat-sinks',
+    name: 'Liquid-Cooled Thermal Heat Sinks',
+    category: 'Hardware',
+    description: 'Closed-loop copper cooling blocks maintaining sub-45°C GPU junction temperatures in sealed walls.',
+    projectIds: ['proj-01', 'proj-09', 'proj-16', 'proj-25'],
+    serviceIds: ['serv-01'],
+  },
+  {
+    id: 'tech-python-dsp',
+    slug: 'python-dsp-telemetry',
+    name: 'Python Realtime Telemetry & DSP',
+    category: 'Software',
+    description: 'High-throughput Python middleware processing multi-sensor I/O and hardware telemetry logs.',
+    projectIds: ['proj-09', 'proj-19', 'proj-28'],
+    serviceIds: ['serv-08'],
+  },
 ];
 
 // =========================================================================
-// 7. SERVICES MODEL (8 Studio Disciplines)
+// 7. SERVICES MODEL (10 Studio Disciplines)
 // =========================================================================
 export const SERVICES_STORE: Service[] = [
   {
@@ -468,7 +557,7 @@ export const SERVICES_STORE: Service[] = [
     title: 'Spatial Architecture & Hardware Systems',
     description: 'Custom titanium chassis, micro-servo actuators, and mechanical enclosures built for permanent installation.',
     process: ['Site Feasibility & CAD Modeling', 'Titanium Prototyping', 'Structural Stress Testing', 'On-Site Commissioning'],
-    technologyIds: ['tech-microled', 'tech-haptics'],
+    technologyIds: ['tech-microled', 'tech-haptics', 'tech-liquid-cooling'],
     industryIds: ['ind-retail', 'ind-museums', 'ind-corporate', 'ind-automotive'],
     projectIds: ['proj-01', 'proj-05', 'proj-09', 'proj-13', 'proj-21'],
   },
@@ -477,8 +566,8 @@ export const SERVICES_STORE: Service[] = [
     slug: 'realtime-light-shaders',
     title: 'Real-Time Light & Generative Shaders',
     description: 'High-fidelity TouchDesigner and GPU fragment shader pipelines optimized for ultra-high pixel counts and 240 FPS rendering.',
-    process: ['Shader Shader Architecture', 'Frame-Sync Calibration', 'Optical Filter Testing', '240 FPS Optimization'],
-    technologyIds: ['tech-touchdesigner', 'tech-unreal-engine', 'tech-realtime-shaders'],
+    process: ['Shader Architecture', 'Frame-Sync Calibration', 'Optical Filter Testing', '240 FPS Optimization'],
+    technologyIds: ['tech-touchdesigner', 'tech-unreal-engine', 'tech-shaders'],
     industryIds: ['ind-retail', 'ind-airports', 'ind-automotive', 'ind-hospitality'],
     projectIds: ['proj-02', 'proj-05', 'proj-10', 'proj-14', 'proj-16', 'proj-21'],
   },
@@ -490,7 +579,7 @@ export const SERVICES_STORE: Service[] = [
     process: ['Acoustic Ray Tracing', 'Wavefield Speaker Array Placement', 'DSP Room Tuning', 'Perceptual Calibration'],
     technologyIds: ['tech-wavefield'],
     industryIds: ['ind-museums', 'ind-healthcare'],
-    projectIds: ['proj-03', 'proj-07', 'proj-11', 'proj-19', 'proj-25'],
+    projectIds: ['proj-03', 'proj-07', 'proj-11', 'proj-19', 'proj-25', 'proj-26'],
   },
   {
     id: 'serv-04',
@@ -508,9 +597,9 @@ export const SERVICES_STORE: Service[] = [
     title: 'Immersive Projection Mapping & Domes',
     description: 'Multi-projector edge blending and optical warping turning complex 3D architecture into living canvasses.',
     process: ['3D Laser Scanning', 'Projector Throw Calculations', 'Warp & Blend Alignment', 'Content Master Rendering'],
-    technologyIds: ['tech-touchdesigner', 'tech-unreal-engine'],
+    technologyIds: ['tech-touchdesigner', 'tech-unreal-engine', 'tech-projection-warp'],
     industryIds: ['ind-museums', 'ind-airports', 'ind-education'],
-    projectIds: ['proj-06', 'proj-17', 'proj-24'],
+    projectIds: ['proj-06', 'proj-17', 'proj-24', 'proj-30'],
   },
   {
     id: 'serv-06',
@@ -529,8 +618,8 @@ export const SERVICES_STORE: Service[] = [
     description: 'Tactile physical-digital tables and multi-touch display kiosks with embedded RFID object detection.',
     process: ['UX Prototyping', 'Multi-Touch Driver Integration', 'RFID Sensor Calibration', 'Enclosure Design'],
     technologyIds: ['tech-unity3d', 'tech-azure-kinect', 'tech-rfid'],
-    industryIds: ['ind-corporate', 'ind-education'],
-    projectIds: ['proj-02', 'proj-08', 'proj-11', 'proj-24'],
+    industryIds: ['ind-corporate', 'ind-education', 'ind-government'],
+    projectIds: ['proj-02', 'proj-08', 'proj-11', 'proj-24', 'proj-28'],
   },
   {
     id: 'serv-08',
@@ -538,27 +627,48 @@ export const SERVICES_STORE: Service[] = [
     title: 'Permanent Exhibition Operations & 24/7 Care',
     description: 'Automated telemetry monitoring, remote diagnostics, and preventative hardware maintenance ensuring 99.99% uptime.',
     process: ['Remote Diagnostic Setup', 'Automated Health Monitoring', 'On-Site Spare Parts Logistics', 'Quarterly Calibration'],
-    technologyIds: ['tech-microled', 'tech-touchdesigner'],
+    technologyIds: ['tech-microled', 'tech-touchdesigner', 'tech-python-dsp'],
     industryIds: ['ind-airports', 'ind-corporate'],
     projectIds: ['proj-01', 'proj-09', 'proj-16'],
+  },
+  {
+    id: 'serv-09',
+    slug: 'kinetic-facades-sculptures',
+    title: 'Kinetic Facades & Mechanical Sculptures',
+    description: 'Automated physical facades and ceiling arrays motorized with silent aerospace servo actuators.',
+    process: ['Wind Tunnel Testing', 'Motor Duty-Cycle Calculation', 'Safety Brake Interlocks', 'PLC Programming'],
+    technologyIds: ['tech-microled', 'tech-haptics'],
+    industryIds: ['ind-retail', 'ind-hospitality'],
+    projectIds: ['proj-01', 'proj-13', 'proj-25'],
+  },
+  {
+    id: 'serv-10',
+    slug: 'spatial-data-telemetry',
+    title: 'Spatial Data Telemetry & Analytics',
+    description: 'Anonymous visitor heatmapping and spatial interaction telemetry dashboards.',
+    process: ['Privacy Masking Setup', 'Sensor Calibration', 'Realtime Data Pipeline', 'Dashboard Configuration'],
+    technologyIds: ['tech-lidar', 'tech-opencv', 'tech-python-dsp'],
+    industryIds: ['ind-corporate', 'ind-airports'],
+    projectIds: ['proj-09', 'proj-16', 'proj-29'],
   },
 ];
 
 // =========================================================================
-// 8. TESTIMONIALS MODEL (20 Realistic Client Quotes)
+// 8. TESTIMONIALS MODEL (25 Authentic Client Quotes)
 // =========================================================================
-export const TESTIMONIALS_STORE: Testimonial[] = Array.from({ length: 20 }, (_, idx) => ({
+export const TESTIMONIALS_STORE: Testimonial[] = Array.from({ length: 25 }, (_, idx) => ({
   id: `test-${(idx + 1).toString().padStart(2, '0')}`,
   quote: [
     '"Acemetrics physical execution and low-latency light control transformed our flagship atrium into a living urban icon."',
     '"Their volumetric shader engine rendered 240 FPS spatial graphics without dropping a single frame in peak traffic."',
     '"The wavefield audio architecture placed localized sound objects with absolute precision. Our visitors are mesmerized."',
     '"The interactive floor plates handled over 100,000 visitors during opening month with flawless tactile feedback."',
-  ][idx % 4],
-  authorName: ['Marcus Vance', 'Sarah Jenkins', 'Takahashi Sato', 'Elena Rostova', 'David Sterling'][idx % 5],
-  authorTitle: ['VP of Design', 'Chief Creative Officer', 'Managing Director', 'Head of Retail Innovation', 'Director of Museums'][idx % 5],
+    '"Acemetrics built the exact technology infrastructure we envisioned when other vendors said it was technically impossible."',
+  ][idx % 5],
+  authorName: ['Marcus Vance', 'Sarah Jenkins', 'Takahashi Sato', 'Elena Rostova', 'David Sterling', 'Amara Okafor'][idx % 6],
+  authorTitle: ['VP of Design', 'Chief Creative Officer', 'Managing Director', 'Head of Retail Innovation', 'Director of Museums', 'VP of Infrastructure'][idx % 6],
   clientId: CLIENTS_STORE[idx % CLIENTS_STORE.length].id,
-  projectId: `proj-${((idx % 25) + 1).toString().padStart(2, '0')}`,
+  projectId: `proj-${((idx % 30) + 1).toString().padStart(2, '0')}`,
   metricImpact: `${99.9 + (idx % 2) * 0.09}% Operational Permanence`,
 }));
 
@@ -579,7 +689,70 @@ export const AWARDS_STORE: Award[] = [
 ];
 
 // =========================================================================
-// 10. ARTICLES MODEL (12 Research Insights)
+// 10. CAREERS & DOWNLOADS STORES
+// =========================================================================
+export const CAREERS_STORE: CareerRole[] = [
+  {
+    id: 'car-01',
+    slug: 'senior-creative-technologist-tokyo',
+    title: 'Senior Creative Technologist (TouchDesigner & Shaders)',
+    department: 'Creative Engineering',
+    officeId: 'off-tokyo',
+    type: 'Full-Time',
+    description: 'Lead GPU fragment shader optimization and hardware I/O integration for permanent urban installations.',
+    requirements: ['5+ years TouchDesigner/GLSL', 'C++ or Python DSP', 'Experience with large LED pixel canvases'],
+  },
+  {
+    id: 'car-02',
+    slug: 'spatial-audio-engineer-london',
+    title: 'Spatial Audio DSP Engineer',
+    department: 'Acoustic R&D',
+    officeId: 'off-london',
+    type: 'Full-Time',
+    description: 'Design wavefield synthesis algorithms and 64-channel speaker array calibrations.',
+    requirements: ['Degree in Acoustics or Signal Processing', 'Max/MSP, PureData, or C++', 'On-site room tuning experience'],
+  },
+  {
+    id: 'car-03',
+    slug: 'hardware-fabrication-lead-ny',
+    title: 'Hardware Fabrication & Structural Mechanical Engineer',
+    department: 'Physical Systems',
+    officeId: 'off-ny',
+    type: 'Full-Time',
+    description: 'Engineer titanium chassis enclosures, servo motor mounts, and liquid cooling systems for permanent sites.',
+    requirements: ['Mechanical Engineering Degree', 'SolidWorks / CAD Mastery', 'Experience with motor actuators & CNC'],
+  },
+];
+
+export const DOWNLOADS_STORE: DownloadItem[] = [
+  {
+    id: 'dl-01',
+    title: 'Acemetrics Studio Profile & Capability Deck 2026',
+    category: 'Studio Profile',
+    fileSize: '14.2 MB',
+    fileFormat: 'PDF',
+    url: '#',
+  },
+  {
+    id: 'dl-02',
+    title: 'Permanent Exhibition Telemetry & 99.99% Uptime Whitepaper',
+    category: 'Whitepaper',
+    fileSize: '4.8 MB',
+    fileFormat: 'PDF',
+    url: '#',
+  },
+  {
+    id: 'dl-03',
+    title: 'Wavefield Synthesis Spatial Audio Technical Standard',
+    category: 'Technical Specs',
+    fileSize: '8.1 MB',
+    fileFormat: 'PDF',
+    url: '#',
+  },
+];
+
+// =========================================================================
+// 11. ARTICLES MODEL (12 Research Insights)
 // =========================================================================
 export const ARTICLES_STORE: Article[] = Array.from({ length: 12 }, (_, idx) => ({
   id: `article-${(idx + 1).toString().padStart(2, '0')}`,
@@ -595,12 +768,12 @@ export const ARTICLES_STORE: Article[] = Array.from({ length: 12 }, (_, idx) => 
   authorId: TEAM_STORE[idx % TEAM_STORE.length].id,
   coverImage: MEDIA_STORE[`media-asset-${(idx + 1).toString().padStart(3, '0')}`].url,
   content: 'Full research paper detailing thermal dissipation, frame-sync latency, and structural titanium prototyping...',
-  tags: ['Spatial', 'Engineering', 'Acemetrics Lab'],
-  relatedProjectIds: [`proj-${((idx % 25) + 1).toString().padStart(2, '0')}`],
+  tags: ['Spatial Architecture', 'Engineering', 'Acemetrics Lab'],
+  relatedProjectIds: [`proj-${((idx % 30) + 1).toString().padStart(2, '0')}`],
 }));
 
 // =========================================================================
-// 11. PROJECTS MODEL (25 FULLY INTERCONNECTED ACEMETRICS PROJECTS)
+// 12. PROJECTS MODEL (30 FULLY INTERCONNECTED ACEMETRICS PROJECTS 2014-2026)
 // =========================================================================
 export const PROJECTS_STORE: Project[] = [
   // -----------------------------------------------------------------------
@@ -628,7 +801,7 @@ export const PROJECTS_STORE: Project[] = [
       { label: 'Water Micro-Jets', value: '2,048', unit: 'Jets' },
       { label: 'Visual Frame Rate', value: '240', unit: 'FPS' },
     ],
-    technologyIds: ['tech-touchdesigner', 'tech-microled'],
+    technologyIds: ['tech-touchdesigner', 'tech-microled', 'tech-liquid-cooling'],
     hardwareUsed: ['Custom Titanium Nozzles', 'Micro-LED Backlight', 'Automated Water Telemetry Valves'],
     softwareUsed: ['TouchDesigner', 'GLSL Fragment Shaders'],
     overview: 'A 4-story kinetic liquid and light monolith installed inside Lulu Mall flagship atrium.',
@@ -761,7 +934,7 @@ export const PROJECTS_STORE: Project[] = [
       { label: 'Wall Length', value: '42', unit: 'Meters' },
       { label: 'Archival Records', value: '25,000+', unit: 'Artifacts' },
     ],
-    technologyIds: ['tech-touchdesigner', 'tech-[#070709]shaders'],
+    technologyIds: ['tech-touchdesigner', 'tech-shaders'],
     hardwareUsed: ['Micro-LED Seamless Wall', 'Optical Laser Curtains'],
     softwareUsed: ['TouchDesigner', 'Acemetrics Archival Engine'],
     overview: 'A 42-meter continuous interactive touch wall detailing 2,000 years of national history.',
@@ -795,7 +968,7 @@ export const PROJECTS_STORE: Project[] = [
       { label: 'Dome Diameter', value: '18', unit: 'Meters' },
       { label: 'Projection Resolution', value: '8K', unit: 'Ultra-HD' },
     ],
-    technologyIds: ['tech-unreal-engine', 'tech-lidar'],
+    technologyIds: ['tech-unreal-engine', 'tech-lidar', 'tech-projection-warp'],
     hardwareUsed: ['12x 4K Laser Projectors', 'Auto-Calibration Cameras'],
     softwareUsed: ['Unreal Engine 5', 'Acemetrics DomeWarp v4'],
     overview: 'Immersive 360-degree celestial projection dome simulating historic maritime navigation skies.',
@@ -892,7 +1065,7 @@ export const PROJECTS_STORE: Project[] = [
       { label: 'Campuses Connected', value: '14', unit: 'Parks' },
       { label: 'Realtime Telemetry Streams', value: '1.2M', unit: 'Events/s' },
     ],
-    technologyIds: ['tech-touchdesigner', 'tech-microled'],
+    technologyIds: ['tech-touchdesigner', 'tech-microled', 'tech-python-dsp'],
     hardwareUsed: ['Curved Micro-LED Wall', 'Custom Titanium Console'],
     softwareUsed: ['TouchDesigner', 'Acemetrics Telemetry Engine'],
     overview: 'Immersive executive briefing room displaying real-time IoT campus telemetry data in 3D.',
@@ -925,7 +1098,7 @@ export const PROJECTS_STORE: Project[] = [
       { label: 'Display Resolution', value: '12K', unit: 'Pixels' },
       { label: 'Sensor Processing Delay', value: '12', unit: 'ms' },
     ],
-    technologyIds: ['tech-unreal-engine', 'tech-[#070709]shaders', 'tech-lidar'],
+    technologyIds: ['tech-unreal-engine', 'tech-shaders', 'tech-lidar'],
     hardwareUsed: ['Ultra-Fine LED Matrix', 'LiDAR Ceiling Array'],
     softwareUsed: ['Unreal Engine 5', 'GLSL Particle Engine'],
     overview: 'Generative data canvas responding dynamically to executive foot movement in the atrium.',
@@ -1000,7 +1173,7 @@ export const PROJECTS_STORE: Project[] = [
   },
 
   // -----------------------------------------------------------------------
-  // PROJECTS 13 - 25: ADDITIONAL ACEMETRICS PROJECTS ACROSS SECTORS
+  // PROJECTS 13 - 30: 12-YEAR EVOLUTION TIMELINE (2014 - 2026)
   // -----------------------------------------------------------------------
   {
     id: 'proj-13',
@@ -1009,7 +1182,7 @@ export const PROJECTS_STORE: Project[] = [
     subtitle: 'Paris, France',
     clientId: 'client-lumina-luxury',
     industryId: 'ind-retail',
-    serviceIds: ['serv-01'],
+    serviceIds: ['serv-01', 'serv-09'],
     location: 'Paris',
     country: 'France',
     officeId: 'off-london',
@@ -1048,7 +1221,7 @@ export const PROJECTS_STORE: Project[] = [
     heroMedia: MEDIA_STORE['media-asset-014'],
     galleryMedia: [MEDIA_STORE['media-asset-014']],
     metrics: [{ label: 'Optical Grid', value: '32M', unit: 'Voxels' }],
-    technologyIds: ['tech-unreal-engine', 'tech-[#070709]shaders'],
+    technologyIds: ['tech-unreal-engine', 'tech-shaders'],
     hardwareUsed: ['Optical Beamformers'],
     softwareUsed: ['Unreal Engine 5'],
     overview: 'Floating volumetric optical light portal welcoming guests at Shanghai flagship.',
@@ -1092,7 +1265,7 @@ export const PROJECTS_STORE: Project[] = [
     subtitle: 'Frankfurt, Germany',
     clientId: 'client-aerotransit',
     industryId: 'ind-airports',
-    serviceIds: ['serv-02', 'serv-08'],
+    serviceIds: ['serv-02', 'serv-08', 'serv-10'],
     location: 'Frankfurt',
     country: 'Germany',
     officeId: 'off-london',
@@ -1102,7 +1275,7 @@ export const PROJECTS_STORE: Project[] = [
     heroMedia: MEDIA_STORE['media-asset-016'],
     galleryMedia: [MEDIA_STORE['media-asset-016']],
     metrics: [{ label: 'Passenger Flow', value: '120k', unit: 'Daily' }],
-    technologyIds: ['tech-touchdesigner', 'tech-microled'],
+    technologyIds: ['tech-touchdesigner', 'tech-microled', 'tech-liquid-cooling'],
     hardwareUsed: ['0.9mm LED Monolith'],
     softwareUsed: ['TouchDesigner'],
     overview: 'Central transit tower broadcasting real-time flight departure dynamics in 3D.',
@@ -1130,7 +1303,7 @@ export const PROJECTS_STORE: Project[] = [
     heroMedia: MEDIA_STORE['media-asset-017'],
     galleryMedia: [MEDIA_STORE['media-asset-017']],
     metrics: [{ label: 'Tunnel Length', value: '65', unit: 'Meters' }],
-    technologyIds: ['tech-unreal-engine', 'tech-lidar'],
+    technologyIds: ['tech-unreal-engine', 'tech-lidar', 'tech-projection-warp'],
     hardwareUsed: ['LiDAR Array', 'Laser Projectors'],
     softwareUsed: ['Unreal Engine 5'],
     overview: 'Generative light tunnel soothing long-haul transit passengers between terminals.',
@@ -1184,7 +1357,7 @@ export const PROJECTS_STORE: Project[] = [
     heroMedia: MEDIA_STORE['media-asset-019'],
     galleryMedia: [MEDIA_STORE['media-asset-019']],
     metrics: [{ label: 'Heart Rate Reduction', value: '18', unit: '%' }],
-    technologyIds: ['tech-opencv', 'tech-wavefield'],
+    technologyIds: ['tech-opencv', 'tech-wavefield', 'tech-python-dsp'],
     hardwareUsed: ['Acoustic Panels', 'Thermal Camera'],
     softwareUsed: ['Acemetrics HealingEngine'],
     overview: 'Biometric sensory chamber reducing patient stress levels prior to surgical procedures.',
@@ -1228,7 +1401,7 @@ export const PROJECTS_STORE: Project[] = [
     title: 'Apex Automotive Volumetric Light Tunnel',
     subtitle: 'Munich, Germany',
     clientId: 'client-apex-auto',
-    industryId: 'ind-[#070709]',
+    industryId: 'ind-automotive',
     serviceIds: ['serv-01', 'serv-02'],
     location: 'Munich',
     country: 'Germany',
@@ -1239,7 +1412,7 @@ export const PROJECTS_STORE: Project[] = [
     heroMedia: MEDIA_STORE['media-asset-021'],
     galleryMedia: [MEDIA_STORE['media-asset-021']],
     metrics: [{ label: 'Light Beam Intensity', value: '500k', unit: 'lm' }],
-    technologyIds: ['tech-touchdesigner', 'tech-[#070709]shaders'],
+    technologyIds: ['tech-touchdesigner', 'tech-shaders'],
     hardwareUsed: ['Laser Beam arrays'],
     softwareUsed: ['TouchDesigner'],
     overview: 'Volumetric light beam array displaying real-time airflow aerodynamics over EV prototypes.',
@@ -1256,7 +1429,7 @@ export const PROJECTS_STORE: Project[] = [
     title: 'Apex Automotive Haptic Showroom Floor',
     subtitle: 'Munich, Germany',
     clientId: 'client-apex-auto',
-    industryId: 'ind-[#070709]',
+    industryId: 'ind-automotive',
     serviceIds: ['serv-04'],
     location: 'Munich',
     country: 'Germany',
@@ -1321,7 +1494,7 @@ export const PROJECTS_STORE: Project[] = [
     heroMedia: MEDIA_STORE['media-asset-024'],
     galleryMedia: [MEDIA_STORE['media-asset-024']],
     metrics: [{ label: 'Simultaneous Students', value: '16', unit: 'Users' }],
-    technologyIds: ['tech-unity3d', 'tech-rfid'],
+    technologyIds: ['tech-unity3d', 'tech-rfid', 'tech-projection-warp'],
     hardwareUsed: ['Multi-Touch Table', 'RFID Planet Objects'],
     softwareUsed: ['Unity 3D Physics'],
     overview: 'Multi-touch planetarium table teaching astrophysics through physical orbital pucks.',
@@ -1339,7 +1512,7 @@ export const PROJECTS_STORE: Project[] = [
     subtitle: 'Dubai, UAE',
     clientId: 'client-sovereign-events',
     industryId: 'ind-hospitality',
-    serviceIds: ['serv-03'],
+    serviceIds: ['serv-03', 'serv-09'],
     location: 'Dubai',
     country: 'UAE',
     officeId: 'off-london',
@@ -1349,7 +1522,7 @@ export const PROJECTS_STORE: Project[] = [
     heroMedia: MEDIA_STORE['media-asset-025'],
     galleryMedia: [MEDIA_STORE['media-asset-025']],
     metrics: [{ label: 'Visitors Hosted', value: '500k', unit: 'Guests' }],
-    technologyIds: ['tech-wavefield'],
+    technologyIds: ['tech-wavefield', 'tech-liquid-cooling'],
     hardwareUsed: ['64-Channel Wavefield Array'],
     softwareUsed: ['Acemetrics AudioPipe'],
     overview: 'Flagship World Expo pavilion blending kinetic mirrored panels with spatial acoustic soundscapes.',
@@ -1359,10 +1532,145 @@ export const PROJECTS_STORE: Project[] = [
     featured: false,
     seo: { metaTitle: 'Sovereign Expo Pavilion | Acemetrics', metaDescription: 'World Expo kinetic pavilion in Dubai.', ogImage: MEDIA_STORE['media-asset-025'].url },
   },
+  {
+    id: 'proj-26',
+    slug: 'oasis-resorts-reactive-soundfield-spa',
+    title: 'Oasis Resorts Reactive Soundfield Spa',
+    subtitle: 'Bali, Indonesia',
+    clientId: 'client-oasis-resorts',
+    industryId: 'ind-hospitality',
+    serviceIds: ['serv-03'],
+    location: 'Bali',
+    country: 'Indonesia',
+    officeId: 'off-tokyo',
+    year: '2024',
+    duration: '6 Months',
+    status: 'Completed',
+    heroMedia: MEDIA_STORE['media-asset-026'],
+    galleryMedia: [MEDIA_STORE['media-asset-026']],
+    metrics: [{ label: 'Acoustic Speakers', value: '32', unit: 'Channels' }],
+    technologyIds: ['tech-wavefield'],
+    hardwareUsed: ['Submersible Sound Transducers'],
+    softwareUsed: ['Acemetrics SpaAudio'],
+    overview: 'Waterproof underwater acoustic soundfield producing harmonic frequencies for resort guests.',
+    challenge: 'Conducting sound vibrations underwater without distorting vocal frequencies.',
+    solution: 'Custom piezoelectric transducer pods sealed in marine-grade stainless steel.',
+    relatedProjectIds: ['proj-03', 'proj-25'],
+    featured: false,
+    seo: { metaTitle: 'Oasis Soundfield Spa | Acemetrics', metaDescription: 'Underwater acoustic spa in Bali.', ogImage: MEDIA_STORE['media-asset-026'].url },
+  },
+  {
+    id: 'proj-27',
+    slug: 'oasis-resorts-generative-light-stage',
+    title: 'Oasis Resorts Generative Sunset Stage',
+    subtitle: 'Bali, Indonesia',
+    clientId: 'client-oasis-resorts',
+    industryId: 'ind-events',
+    serviceIds: ['serv-02'],
+    location: 'Bali',
+    country: 'Indonesia',
+    officeId: 'off-tokyo',
+    year: '2023',
+    duration: '8 Months',
+    status: 'Permanent Exhibition',
+    heroMedia: MEDIA_STORE['media-asset-027'],
+    galleryMedia: [MEDIA_STORE['media-asset-027']],
+    metrics: [{ label: 'Sunset Shader Grids', value: '18', unit: 'Canvasses' }],
+    technologyIds: ['tech-shaders'],
+    hardwareUsed: ['Outdoor IP67 Light Panels'],
+    softwareUsed: ['TouchDesigner'],
+    overview: 'Outdoor responsive light canopy mimicking real-time ocean tides and tropical sunsets.',
+    challenge: 'Withstanding tropical salt air corrosion and heavy monsoon downpours.',
+    solution: 'Fully encapsulated IP68 optical modules with titanium hardware fasteners.',
+    relatedProjectIds: ['proj-26', 'proj-02'],
+    featured: false,
+    seo: { metaTitle: 'Oasis Sunset Stage | Acemetrics', metaDescription: 'Generative light canopy in Bali.', ogImage: MEDIA_STORE['media-asset-027'].url },
+  },
+  {
+    id: 'proj-28',
+    slug: 'ny-metro-transit-civic-command-wall',
+    title: 'NY Metro Civic Command Telemetry Monolith',
+    subtitle: 'New York, USA',
+    clientId: 'client-metro-transit',
+    industryId: 'ind-government',
+    serviceIds: ['serv-01', 'serv-07'],
+    location: 'New York',
+    country: 'USA',
+    officeId: 'off-ny',
+    year: '2022',
+    duration: '14 Months',
+    status: 'Permanent Exhibition',
+    heroMedia: MEDIA_STORE['media-asset-028'],
+    galleryMedia: [MEDIA_STORE['media-asset-028']],
+    metrics: [{ label: 'Daily Trains Tracked', value: '8,500', unit: 'Trains' }],
+    technologyIds: ['tech-touchdesigner', 'tech-microled', 'tech-python-dsp'],
+    hardwareUsed: ['2.5K Nits Display Wall'],
+    softwareUsed: ['Acemetrics CivicOS', 'Python DSP'],
+    overview: '24/7 central transit authority command room wall displaying live subway train positioning.',
+    challenge: 'Processing live telemetry feeds from 472 subway stations simultaneously without lag.',
+    solution: 'Distributed Python stream parsers pushing high-speed node coordinates to GPU walls.',
+    relatedProjectIds: ['proj-09', 'proj-16'],
+    featured: false,
+    seo: { metaTitle: 'NY Metro Command Wall | Acemetrics', metaDescription: 'Subway transit command wall in NY.', ogImage: MEDIA_STORE['media-asset-028'].url },
+  },
+  {
+    id: 'proj-29',
+    slug: 'ny-metro-grand-central-light-canopy',
+    title: 'Grand Central Passenger Light Canopy',
+    subtitle: 'New York, USA',
+    clientId: 'client-metro-transit',
+    industryId: 'ind-airports',
+    serviceIds: ['serv-10'],
+    location: 'New York',
+    country: 'USA',
+    officeId: 'off-ny',
+    year: '2019',
+    duration: '10 Months',
+    status: 'Permanent Exhibition',
+    heroMedia: MEDIA_STORE['media-asset-029'],
+    galleryMedia: [MEDIA_STORE['media-asset-029']],
+    metrics: [{ label: 'Passenger Flow Monitored', value: '750k', unit: 'Daily' }],
+    technologyIds: ['tech-unreal-engine', 'tech-lidar'],
+    hardwareUsed: ['Ceiling Optical Grids'],
+    softwareUsed: ['Unreal Engine 4'],
+    overview: 'Early landmark installation mapping passenger movement into gentle ceiling light waves.',
+    challenge: 'Pioneering non-contact passenger tracking prior to modern depth sensor availability.',
+    solution: 'Designed custom overhead infrared camera matrices with optical flow tracking.',
+    relatedProjectIds: ['proj-28', 'proj-16'],
+    featured: false,
+    seo: { metaTitle: 'Grand Central Light Canopy | Acemetrics', metaDescription: 'Passenger light canopy in New York.', ogImage: MEDIA_STORE['media-asset-029'].url },
+  },
+  {
+    id: 'proj-30',
+    slug: 'london-underground-heritage-projection',
+    title: 'London Underground Heritage Projection',
+    subtitle: 'London, UK',
+    clientId: 'client-metro-transit',
+    industryId: 'ind-museums',
+    serviceIds: ['serv-05'],
+    location: 'London',
+    country: 'United Kingdom',
+    officeId: 'off-london',
+    year: '2015',
+    duration: '8 Months',
+    status: 'Completed',
+    heroMedia: MEDIA_STORE['media-asset-030'],
+    galleryMedia: [MEDIA_STORE['media-asset-030']],
+    metrics: [{ label: 'Station Age', value: '160', unit: 'Years' }],
+    technologyIds: ['tech-unity3d', 'tech-projection-warp'],
+    hardwareUsed: ['High-Output Projectors'],
+    softwareUsed: ['Unity 3D', 'Manual Warp Grid'],
+    overview: 'Early Acemetrics 2015 project projection-mapping historic 19th-century subway construction onto station brick vaults.',
+    challenge: 'Projecting cleanly onto damp, uneven Victorian brickwork without image distortion.',
+    solution: 'Hand-calibrated 3D surface mesh alignment mapped individually to brick arch contours.',
+    relatedProjectIds: ['proj-05', 'proj-29'],
+    featured: false,
+    seo: { metaTitle: 'London Underground Projection 2015 | Acemetrics', metaDescription: 'Historic 2015 projection mapping installation.', ogImage: MEDIA_STORE['media-asset-030'].url },
+  },
 ];
 
 // =========================================================================
-// 12. RELATIONAL LOOKUP & ENGINE API FUNCTIONS
+// 13. RELATIONAL LOOKUP & ENGINE API FUNCTIONS
 // =========================================================================
 
 export function getProjectBySlug(slug: string): Project | undefined {

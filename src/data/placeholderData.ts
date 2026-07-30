@@ -44,13 +44,13 @@ export type TestimonialPlaceholder = Testimonial & {
 export const PLACEHOLDER_PROJECTS: ProjectPlaceholder[] = PROJECTS_STORE.map((p, idx) => ({
   ...p,
   code: `0${idx + 1}`,
-  category: p.title.includes('Water') || p.title.includes('Monolith')
+  category: p.title.includes('Water') || p.title.includes('Monolith') || p.title.includes('Stage')
     ? 'Spatial Architecture'
-    : p.title.includes('Light') || p.title.includes('Matrix') || p.title.includes('Shaders')
+    : p.title.includes('Light') || p.title.includes('Matrix') || p.title.includes('Shaders') || p.title.includes('Tunnel')
     ? 'Real-Time Light'
-    : p.title.includes('Audio') || p.title.includes('Soundfield') || p.title.includes('Healing')
+    : p.title.includes('Audio') || p.title.includes('Soundfield') || p.title.includes('Healing') || p.title.includes('Spa')
     ? 'Spatial Audio Architecture'
-    : p.title.includes('Floor') || p.title.includes('Haptic') || p.title.includes('Kids')
+    : p.title.includes('Floor') || p.title.includes('Haptic') || p.title.includes('Kids') || p.title.includes('Surface')
     ? 'Sensory Materials'
     : 'Interactive Environments',
   heroImage: p.heroMedia.url,
@@ -85,10 +85,10 @@ export const PLACEHOLDER_TESTIMONIALS: TestimonialPlaceholder[] = TESTIMONIALS_S
 }));
 
 export const STUDIO_METRICS = [
-  { label: 'Global Permanent Sites', value: '25+', unit: 'Sites' },
+  { label: 'Global Permanent Sites', value: '30+', unit: 'Sites' },
   { label: 'Response Latency', value: '< 0.4', unit: 'ms' },
   { label: 'Operational Permanence', value: '99.99', unit: '%' },
-  { label: 'Custom Precision Systems', value: '100', unit: '%' },
+  { label: 'Custom Systems Engineering', value: '100', unit: '%' },
 ];
 
 export const LOGO_PLACEHOLDERS = [

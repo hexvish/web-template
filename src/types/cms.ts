@@ -1,6 +1,6 @@
 /**
- * HEADLESS CMS CONTENT MODELS & SCHEMAS
- * Acemetrics Production Relational Data Architecture.
+ * ACEMETRICS HEADLESS CMS SCHEMAS
+ * Live Production Relational Content Platform.
  */
 
 export interface MediaAsset {
@@ -101,6 +101,26 @@ export interface Award {
   year: string;
   category: string;
   projectId: string;
+}
+
+export interface CareerRole {
+  id: string;
+  slug: string;
+  title: string;
+  department: string;
+  officeId: string;
+  type: 'Full-Time' | 'Contract';
+  description: string;
+  requirements: string[];
+}
+
+export interface DownloadItem {
+  id: string;
+  title: string;
+  category: 'Whitepaper' | 'Technical Specs' | 'Case Study' | 'Studio Profile';
+  fileSize: string;
+  fileFormat: string;
+  url: string;
 }
 
 export interface Article {
