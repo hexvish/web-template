@@ -1,5 +1,6 @@
-import React from 'react';
-import { ArrowLeft, ArrowUpRight, Cpu, Calendar, MapPin } from 'lucide-react';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowLeft, ArrowUpRight, Cpu, Calendar, MapPin, X } from 'lucide-react';
 import { ProjectPlaceholder, PLACEHOLDER_PROJECTS } from '@/data/placeholderData';
 import { Button } from '@/components/common/Button';
 import { Tag } from '@/components/common/Tag';
@@ -17,13 +18,15 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
   onBack,
   onSelectProject,
 }) => {
+  const [activeLightboxImg, setActiveLightboxImg] = useState<string | null>(null);
+
   const currentIndex = PLACEHOLDER_PROJECTS.findIndex((p) => p.id === project.id);
   const nextProject = PLACEHOLDER_PROJECTS[(currentIndex + 1) % PLACEHOLDER_PROJECTS.length];
 
   return (
     <div className="min-h-screen bg-[#070709] text-[#F7F6F4] pt-32 pb-24">
       <div className="max-w-[1480px] mx-auto px-6 sm:px-10 lg:px-16">
-        {/* Top Back Action */}
+        {/* Return to Archive Link */}
         <div className="mb-10">
           <Button
             variant="secondary"
@@ -37,15 +40,18 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
         </div>
 
         {/* Full-Bleed Hero Backdrop Image */}
-        <div className="relative w-full aspect-[21/9] min-h-[400px] bg-[#0E0E12] border border-white/10 rounded-sm overflow-hidden mb-16 shadow-[0_35px_90px_rgba(0,0,0,0.9)]">
-          <img
+        <div className="relative w-full aspect-[21/9] min-h-[420px] bg-[#0E0E12] border border-white/10 rounded-sm overflow-hidden mb-16 shadow-[0_35px_90px_rgba(0,0,0,0.9)]">
+          <motion.img
             src={project.heroImage}
             alt={project.title}
-            className="w-full h-full object-cover opacity-90"
+            initial={{ scale: 1.05, opacity: 0 }}
+            animate={{ scale: 1.0, opacity: 0.9 }}
+            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+            className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#070709] via-transparent to-black/40" />
 
-          {/* Floating Title & Metadata */}
+          {/* Title & Metadata */}
           <div className="absolute bottom-8 left-8 right-8 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
             <div>
               <div className="flex items-center gap-3 mb-3">
@@ -73,11 +79,11 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
           </div>
         </div>
 
-        {/* 2-Column Layout */}
+        {/* SIGNATURE MOMENT 07: Scroll Storytelling (Sticky Sidebar Metrics) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 mb-24">
-          {/* Left Column: Spatial Metrics */}
+          {/* Left Column: Sticky Spatial Metrics */}
           <div className="lg:col-span-4 space-y-8">
-            <div className="bg-[#0E0E12] border border-white/10 p-8 rounded-sm space-y-6">
+            <div className="sticky top-32 bg-[#0E0E12] border border-white/10 p-8 rounded-sm space-y-6">
               <div className="font-sans text-xs text-[#E2DFD8] uppercase tracking-widest pb-4 border-b border-white/10 flex items-center justify-between font-medium">
                 <span>Spatial Metrics</span>
                 <Cpu className="w-4 h-4" />
@@ -93,22 +99,21 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
                   </div>
                 ))}
               </div>
-            </div>
 
-            {/* System Disciplines */}
-            <div className="bg-[#0E0E12] border border-white/10 p-8 rounded-sm space-y-4">
-              <div className="font-sans text-xs text-[#E2DFD8] uppercase tracking-widest pb-4 border-b border-white/10 font-medium">
-                Craft Disciplines
-              </div>
-              <div className="flex flex-wrap gap-2 pt-2">
-                {project.technicalStack.map((tech, idx) => (
-                  <span
-                    key={idx}
-                    className="font-sans text-xs text-white bg-[#070709] px-3 py-1.5 border border-white/10 rounded-full font-medium"
-                  >
-                    {tech}
-                  </span>
-                ))}
+              <div className="pt-4 border-t border-white/10">
+                <div className="font-sans text-xs text-[#E2DFD8] uppercase tracking-widest mb-3 font-medium">
+                  Craft Disciplines
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {project.technicalStack.map((tech, idx) => (
+                    <span
+                      key={idx}
+                      className="font-sans text-xs text-white bg-[#070709] px-3 py-1.5 border border-white/10 rounded-full font-medium"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -145,10 +150,10 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
               </div>
             </div>
 
-            {/* Media Gallery */}
+            {/* SIGNATURE MOMENT 06: Gallery Experience */}
             <div className="pt-8 border-t border-white/10 space-y-8">
               <div className="font-sans text-xs text-[#E2DFD8] uppercase tracking-widest font-medium">
-                Installation Gallery
+                Installation Gallery (Click Image to Focus)
               </div>
 
               {project.videoPlaceholder && (
@@ -161,13 +166,14 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                 {project.galleryImages.map((img, idx) => (
-                  <ImageCard
-                    key={idx}
-                    src={img}
-                    alt={`${project.title} gallery view ${idx + 1}`}
-                    caption={`Gallery View ${idx + 1}`}
-                    aspectRatio="landscape"
-                  />
+                  <div key={idx} onClick={() => setActiveLightboxImg(img)}>
+                    <ImageCard
+                      src={img}
+                      alt={`${project.title} gallery view ${idx + 1}`}
+                      caption={`Gallery View ${idx + 1} (Focus)`}
+                      aspectRatio="landscape"
+                    />
+                  </div>
                 ))}
               </div>
             </div>
@@ -195,6 +201,43 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
           </Button>
         </div>
       </div>
+
+      {/* ========================================================================= */}
+      {/* SIGNATURE MOMENT 06: GALLERY LIGHTBOX MODAL */}
+      {/* ========================================================================= */}
+      <AnimatePresence>
+        {activeLightboxImg && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.4 }}
+            className="fixed inset-0 z-50 bg-[#070709]/95 backdrop-blur-2xl flex items-center justify-center p-6"
+            onClick={() => setActiveLightboxImg(null)}
+          >
+            <button
+              onClick={() => setActiveLightboxImg(null)}
+              className="absolute top-8 right-8 text-[#C5C2BD] hover:text-white p-3 bg-white/10 rounded-full border border-white/20 transition-colors"
+            >
+              <X className="w-6 h-6" />
+            </button>
+
+            <motion.div
+              initial={{ scale: 0.95 }}
+              animate={{ scale: 1.0 }}
+              exit={{ scale: 0.95 }}
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              className="max-w-6xl max-h-[85vh] overflow-hidden rounded-sm border border-white/20 shadow-[0_50px_100px_rgba(0,0,0,0.95)]"
+            >
+              <img
+                src={activeLightboxImg}
+                alt="Enlarged Exhibition View"
+                className="w-full h-full object-contain max-h-[85vh]"
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

@@ -15,20 +15,33 @@ import { AtmosphericPresence } from '@/components/effects/AtmosphericPresence';
 export function App() {
   const [activePage, setActivePage] = useState<string>('home');
   const [selectedProject, setSelectedProject] = useState<ProjectPlaceholder | null>(null);
+  const [isTransitioning, setIsTransitioning] = useState<boolean>(false);
 
   // Scroll to top on page navigation
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [activePage, selectedProject]);
+    if (!isTransitioning) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [activePage, selectedProject, isTransitioning]);
 
   const handleNavigate = (pageId: string) => {
+    if (pageId === activePage && !selectedProject) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     setActivePage(pageId);
     setSelectedProject(null);
   };
 
+  // SIGNATURE MOMENT 05: "The Pause" Cinematic Transition
   const handleSelectProject = (project: ProjectPlaceholder) => {
-    setSelectedProject(project);
-    setActivePage('project-detail');
+    setIsTransitioning(true);
+    // 250ms Cinematic Pause before transitioning
+    setTimeout(() => {
+      setSelectedProject(project);
+      setActivePage('project-detail');
+      setIsTransitioning(false);
+    }, 250);
   };
 
   const handleBackToWork = () => {
@@ -36,27 +49,28 @@ export function App() {
     setActivePage('work');
   };
 
-  // Page-aware Atmospheric Intensity Levels
+  // SIGNATURE MOMENT 04: Section Atmosphere Shift & Page-aware Intensities
   const pageIntensities: Record<string, number> = {
-    home: 1.0,           // 100% Most immersive
-    work: 0.75,          // 75% Content-first editorial atmosphere
-    'project-detail': 0.9, // 90% Media environment
-    capabilities: 0.35,  // 35% Minimal atmosphere for readability
-    about: 0.4,          // 40% Quiet & editorial
-    contact: 0.2,        // 20% Calm & distraction-free
+    home: 1.0,           // Open atmosphere
+    work: 0.75,          // Richer depth
+    'project-detail': 0.9, // Media integration
+    capabilities: 0.35,  // Cleaner lighting
+    about: 0.4,          // Warmer tone
+    contact: 0.2,        // Calm quiet environment
   };
 
   const currentIntensity = selectedProject
     ? pageIntensities['project-detail']
     : pageIntensities[activePage] || 0.5;
 
-  // Ambient mood tint based on project category
   let currentMood: 'default' | 'violet' | 'cool-blue' | 'warm-architectural' | 'emerald' = 'default';
   if (selectedProject) {
     if (selectedProject.category.includes('Light')) currentMood = 'violet';
     else if (selectedProject.category.includes('Audio')) currentMood = 'cool-blue';
     else if (selectedProject.category.includes('Architecture')) currentMood = 'warm-architectural';
     else if (selectedProject.category.includes('Environments')) currentMood = 'emerald';
+  } else if (activePage === 'about') {
+    currentMood = 'warm-architectural';
   }
 
   const pageKey = selectedProject ? `project-${selectedProject.id}` : activePage;
@@ -99,7 +113,7 @@ export function App() {
 
   return (
     <div className="relative min-h-screen bg-[#070709] text-[#F7F6F4] flex flex-col font-sans selection:bg-[#E2DFD8] selection:text-[#070709]">
-      {/* Page-Aware Atmospheric Presence System (Remains Alive During Transitions) */}
+      {/* Page-Aware Atmospheric Presence System */}
       <AtmosphericPresence intensity={currentIntensity} mood={currentMood} />
 
       {/* Global Navbar Header */}
@@ -108,15 +122,15 @@ export function App() {
         onNavigate={handleNavigate}
       />
 
-      {/* V9 Choreographed Page Transition Container */}
+      {/* Choreographed Page Transition Container with "The Pause" Effect */}
       <main className="flex-grow z-10">
         <AnimatePresence mode="wait">
           <motion.div
             key={pageKey}
-            initial={{ opacity: 0, y: 15, filter: 'blur(4px)' }}
+            initial={{ opacity: 0, y: 15, filter: 'blur(5px)' }}
             animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            exit={{ opacity: 0, y: -10, filter: 'blur(4px)' }}
-            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+            exit={{ opacity: 0, y: -10, filter: 'blur(5px)' }}
+            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
           >
             {renderCurrentPage()}
           </motion.div>

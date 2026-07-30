@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef, useState } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { ProjectPlaceholder } from '@/data/placeholderData';
 
@@ -7,32 +7,59 @@ interface BentoCardProps {
   project: ProjectPlaceholder;
   onSelect?: (project: ProjectPlaceholder) => void;
   className?: string;
+  expandOnScroll?: boolean;
 }
 
 export const BentoCard: React.FC<BentoCardProps> = ({
   project,
   onSelect,
   className = '',
+  expandOnScroll = true,
 }) => {
+  const containerRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
+
+  // SIGNATURE MOMENT 02: Scroll-Driven Project Expansion
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start end', 'center center'],
+  });
+
+  const cardScale = useTransform(
+    scrollYProgress,
+    [0, 1],
+    expandOnScroll ? [0.96, 1.02] : [1, 1]
+  );
+  const cardBorderAlpha = useTransform(
+    scrollYProgress,
+    [0, 1],
+    expandOnScroll ? [0.08, 0.25] : [0.1, 0.1]
+  );
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
+      ref={containerRef}
+      style={{
+        scale: cardScale,
+      }}
+      initial={{ opacity: 0, y: 35 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
+      viewport={{ once: true, margin: '-50px' }}
       transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onClick={() => onSelect?.(project)}
       className={`group relative bg-[#0E0E12] border border-white/10 hover:border-white/40 transition-all duration-700 rounded-sm overflow-hidden flex flex-col justify-between cursor-pointer shadow-[0_35px_80px_rgba(0,0,0,0.85)] ${className}`}
     >
-      {/* Background Gallery Image */}
+      {/* Background Gallery Image with SIGNATURE MOMENT 03: Living Media Slow Pan */}
       <div className="absolute inset-0 z-0 bg-[#070709] overflow-hidden">
         <motion.img
           src={project.heroImage}
           alt={project.title}
-          animate={{ scale: isHovered ? 1.05 : 1.01 }}
+          animate={{
+            scale: isHovered ? 1.04 : 1.01,
+            y: isHovered ? -5 : 0,
+          }}
           transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
           className="w-full h-full object-cover opacity-65 group-hover:opacity-85 transition-opacity duration-700 filter brightness-90 contrast-110"
         />
@@ -72,7 +99,7 @@ export const BentoCard: React.FC<BentoCardProps> = ({
           {project.description}
         </p>
 
-        {/* Hover Reveal Metric Strip with Solid Background */}
+        {/* Hover Reveal Metric Strip */}
         <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-500 grid grid-cols-2 sm:grid-cols-4 gap-6 pt-6 border-t border-white/15 bg-[#070709] p-6 rounded-sm">
           {project.metrics.map((metric, idx) => (
             <div key={idx} className="flex flex-col">
