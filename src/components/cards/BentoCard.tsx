@@ -45,15 +45,15 @@ export const BentoCard: React.FC<BentoCardProps> = ({
       {/* Top Header Badges */}
       <div className="relative z-10 p-8 sm:p-10 flex items-start justify-between gap-4">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="font-sans text-xs font-medium tracking-wide text-[#F7F6F4] bg-[#070709]/80 backdrop-blur-md px-4 py-1.5 border border-white/15 rounded-full uppercase">
+          <span className="font-sans text-xs font-medium tracking-wide text-[#F7F6F4] bg-[#070709] px-4 py-1.5 border border-white/15 rounded-full uppercase">
             {project.category}
           </span>
-          <span className="font-sans text-xs text-[#C5C2BD] bg-[#070709]/80 backdrop-blur-md px-3.5 py-1.5 border border-white/10 rounded-full">
+          <span className="font-sans text-xs text-[#C5C2BD] bg-[#070709] px-3.5 py-1.5 border border-white/10 rounded-full">
             {project.location}
           </span>
         </div>
 
-        <div className="w-12 h-12 rounded-full bg-[#070709]/80 backdrop-blur-md border border-white/20 group-hover:bg-[#F7F6F4] group-hover:border-[#F7F6F4] flex items-center justify-center transition-all duration-500 shadow-2xl">
+        <div className="w-12 h-12 rounded-full bg-[#070709] border border-white/20 group-hover:bg-[#F7F6F4] group-hover:border-[#F7F6F4] flex items-center justify-center transition-all duration-500 shadow-2xl">
           <ArrowUpRight className="w-5 h-5 text-white group-hover:text-[#070709] transition-colors" />
         </div>
       </div>
@@ -72,8 +72,8 @@ export const BentoCard: React.FC<BentoCardProps> = ({
           {project.description}
         </p>
 
-        {/* Hover Reveal Metric Strip */}
-        <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-500 grid grid-cols-2 sm:grid-cols-4 gap-6 pt-6 border-t border-white/15 bg-[#070709]/80 backdrop-blur-xl p-6 rounded-sm">
+        {/* Hover Reveal Metric Strip with Solid Background */}
+        <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-500 grid grid-cols-2 sm:grid-cols-4 gap-6 pt-6 border-t border-white/15 bg-[#070709] p-6 rounded-sm">
           {project.metrics.map((metric, idx) => (
             <div key={idx} className="flex flex-col">
               <span className="font-sans text-[11px] text-[#7E7C77] uppercase tracking-wider font-medium">

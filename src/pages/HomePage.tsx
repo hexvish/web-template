@@ -31,7 +31,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   return (
     <div className="relative min-h-screen bg-[#070709] text-[#F7F6F4] overflow-hidden">
-      {/* Ambient Spatial Lighting & Particles */}
+      {/* Particles and Reduced Intensity Cursor Glow Strictly on Homepage */}
       <AmbientParticles />
       <CursorGlow />
 
@@ -40,16 +40,16 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* ========================================================================= */}
       <section className="relative min-h-[100vh] flex flex-col justify-between pt-36 pb-20 overflow-hidden border-b border-white/[0.08] z-10">
         {/* Volumetric Warm Lighting Gradient */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1100px] h-[550px] bg-[#E2DFD8]/5 blur-[220px] rounded-full pointer-events-none" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1100px] h-[550px] bg-[#E2DFD8]/10 blur-[220px] rounded-full pointer-events-none" />
 
-        {/* Fullscreen Background Media Backdrop */}
-        <div className="absolute inset-0 z-0 opacity-30 pointer-events-none">
+        {/* Fullscreen Media Backdrop */}
+        <div className="absolute inset-0 z-0 opacity-35 pointer-events-none">
           <img
             src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?q=80&w=2000&auto=format&fit=crop"
             alt="Spatial Installation Background"
             className="w-full h-full object-cover filter brightness-75 contrast-125 scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#070709] via-[#070709]/70 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#070709] via-[#070709]/60 to-transparent" />
         </div>
 
         <div className="relative z-10 max-w-[1480px] mx-auto px-6 sm:px-10 lg:px-16 w-full my-auto">
@@ -173,7 +173,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* ========================================================================= */}
       {/* CAPABILITIES TEASER */}
       {/* ========================================================================= */}
-      <section className="relative z-10 py-32 md:py-48 bg-[#0E0E12]/80 backdrop-blur-md border-t border-white/[0.08]">
+      <section className="relative z-10 py-32 md:py-48 bg-[#0E0E12] border-t border-white/[0.08]">
         <div className="max-w-[1480px] mx-auto px-6 sm:px-10 lg:px-16">
           <SectionTitle
             title="CAPABILITIES"
@@ -221,7 +221,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* ========================================================================= */}
       {/* TESTIMONIAL QUOTES */}
       {/* ========================================================================= */}
-      <section className="relative z-10 py-28 bg-[#0E0E12]/90 border-y border-white/[0.08]">
+      <section className="relative z-10 py-28 bg-[#0E0E12] border-y border-white/[0.08]">
         <div className="max-w-[1480px] mx-auto px-6 sm:px-10 lg:px-16">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
             {PLACEHOLDER_TESTIMONIALS.map((test) => (
